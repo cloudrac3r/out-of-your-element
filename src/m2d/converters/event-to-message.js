@@ -604,28 +604,20 @@ function convertMatrixUris(input) {
 			const id = segments.shift()
 			let sigil
 
-			switch(type) {
-				case "r":
-				case "room":
-					sigil = "#"
-					break
-				case "roomid":
-					sigil = "!"
-					break
-				case "e":
-				case "event":
-					sigil = "$"
-					break
-				case "u":
-				case "user":
-					sigil = "@"
-					break
-				default:
-					// unknown type! bail
-					return match
+			if (type === "r" || type === "room") {
+				sigil = "#"
+			} else if (type === "roomid") {
+				sigil = "!"
+			} else if (type === "e" || type === "event") {
+				sigil = "$"
+			} else if (type === "u" || type === "user") {
+				sigil = "@"
+			} else {
+				// unknown type! bail
+				return match
 			}
 
-			resultSegments.push(`${encodeURIComponent(sigil)}${id}`)
+			resultSegments.push(`${sigil}${id}`)
 		}
 
 		// now splice the path back together, add the query, and we're done!
