@@ -566,7 +566,7 @@ function serialiseReplyContent(doc) {
 function convertMatrixUris(input) {
 	// this regex is kinda broad, but i'm not really sure how to reasonably make it stricter
 	// we run the match through the url parser anyway, so if we get a bad match, it should just fail? hopefully?
-	return input.replace(/(^|\s|")(matrix:[^\s"]+)/g, (match, before, uri) => {
+	return input.replace(/(^|\s|")(matrix:[^\s"]+)/gi, (match, before, uri) => {
 		// technically the url might be html-encoded, but since we're gonna splice the url back together,
 		// and none of the characters that might get html-encoded are actually important to us, it doesn't really matter
 		// (most of the case it's the query string, and we just copy it over anyway)
