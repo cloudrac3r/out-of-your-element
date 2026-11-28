@@ -581,7 +581,7 @@ function convertMatrixUris(input) {
 		// otherwise there will be no leading /
 		// if there is a leading /, remove it
 		const path = parsed.pathname.slice(parsed.pathname[0] === "/" ? 1 : 0)
-		
+
 		// the path is expected to contain an even number of segments
 		// if it doesn't, bail
 		const segments = path.split("/")
@@ -900,12 +900,12 @@ async function eventToMessage(event, guild, channel, di) {
 				contentPreview = "'s reaction"
 				if (mxUtils.parseMxc(repliedToEvent.content?.["m.relates_to"]?.key)) {
 					// reaction is a custom emoji
-					contentPreview += convertEmoji(repliedToEvent.content["m.relates_to"].key, repliedToEvent.content.shortcode, false, false) || "an unknown emoji"
+					contentPreview += ": " + convertEmoji(repliedToEvent.content["m.relates_to"].key, repliedToEvent.content.shortcode, false, false) || "an unknown emoji"
 				} else {
 					// reaction is a unicode emoji or text
 					const contentPreviewChunks = chunk(repliedToEvent.content["m.relates_to"].key, 50)
 					if (contentPreviewChunks.length) {
-						contentPreview = `: ${contentPreviewChunks[0]}`
+						contentPreview = ": " + contentPreviewChunks[0]
 						if (contentPreviewChunks.length > 1) contentPreview = contentPreview.replace(/[,.']$/, "") + "..."
 					}
 				}
