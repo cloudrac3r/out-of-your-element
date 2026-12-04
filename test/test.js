@@ -55,7 +55,7 @@ const discord = {
 		[data.channel.general.id, data.channel.general],
 		[data.channel.updates.id, data.channel.updates],
 		["497161350934560778", {
-			guild_id: "497159726455455754"
+			guild_id: "66192955777486848"
 		}],
 		["498323546729086986", {
 			guild_id: "497159726455455754",

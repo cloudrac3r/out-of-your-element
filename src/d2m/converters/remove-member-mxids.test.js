@@ -30,7 +30,7 @@ test("remove member mxids: removes sims too", t => {
 })
 
 test("remove member mxids: removes apps too", t => {
-	t.deepEqual(removeMemberMxids("197126718400626689", "66192955777486848"), {
+	t.deepEqual(removeMemberMxids("197126718400626689", "1100319549670301727"), {
 		userAppDeletions: ["197126718400626689"],
 		membership: [{
 			mxid: '@_ooye_infinidoge1337:cadence.moe',

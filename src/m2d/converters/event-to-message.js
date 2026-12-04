@@ -389,6 +389,8 @@ async function handleRoomOrMessageLinks(input, di) {
 	for (const match of [...input.matchAll(/("?https:\/\/matrix.to\/#\/((?:#|%23|!|%21)[^"/, ?)]+)(?:\/((?:\$|%24)[^"/ ?)]+))?(?:\?[^",:!? )]*?)?)(">|[,<\n )]|$)/g)]) {
 		assert(typeof match.index === "number")
 		let [_, attributeValue, roomID, eventID, endMarker] = match
+		roomID = decodeURIComponent(roomID)
+		eventID = eventID && decodeURIComponent(eventID)
 		let result
 
 		const resultType = endMarker === '">' ? "html" : "plain"
@@ -407,7 +409,6 @@ async function handleRoomOrMessageLinks(input, di) {
 		if (input.slice(match.index + match[0].length + offset).startsWith("In reply to")) continue
 
 		// Resolve room alias to room ID if needed
-		roomID = decodeURIComponent(roomID)
 		if (roomID[0] === "#") {
 			try {
 				roomID = await di.api.getAlias(roomID)
@@ -424,7 +425,7 @@ async function handleRoomOrMessageLinks(input, di) {
 		} else {
 			// Linking to a particular event with a discord.com/channels/guildID/channelID/messageID link
 			// Need to know the guildID and messageID
-			const guildID = discord.channels.get(channelID)?.["guild_id"]
+			const guildID = select("channel_room", "guild_id", {channel_id: channelID}).pluck().get()
 			if (!guildID) continue
 			const messageID = select("event_message", "message_id", {event_id: eventID}).pluck().get()
 			if (messageID) {

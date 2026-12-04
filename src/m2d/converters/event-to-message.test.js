@@ -4623,7 +4623,7 @@ test("event2message: mentioning known bridged events works (plaintext body)", as
 			messagesToEdit: [],
 			messagesToSend: [{
 				username: "cadence [they]",
-				content: "it was uploaded earlier in https://discord.com/channels/497159726455455754/497161350934560778/1141619794500649020, take a look!",
+				content: "it was uploaded earlier in https://discord.com/channels/66192955777486848/497161350934560778/1141619794500649020, take a look!",
 				avatar_url: "https://bridge.example.org/download/letter-avatar?letter=C&hue=90",
 				allowed_mentions: {
 					parse: ["users", "roles"]
@@ -4655,7 +4655,7 @@ test("event2message: mentioning known bridged events works (plaintext body, matr
 			messagesToEdit: [],
 			messagesToSend: [{
 				username: "cadence [they]",
-				content: "it was uploaded earlier in https://discord.com/channels/497159726455455754/497161350934560778/1141619794500649020, take a look!",
+				content: "it was uploaded earlier in https://discord.com/channels/66192955777486848/497161350934560778/1141619794500649020, take a look!",
 				avatar_url: "https://bridge.example.org/download/letter-avatar?letter=C&hue=90",
 				allowed_mentions: {
 					parse: ["users", "roles"]
@@ -4689,7 +4689,7 @@ test("event2message: mentioning known bridged events works (partially formatted 
 			messagesToEdit: [],
 			messagesToSend: [{
 				username: "cadence [they]",
-				content: "it was uploaded earlier in https://discord.com/channels/497159726455455754/497161350934560778/1141619794500649020",
+				content: "it was uploaded earlier in https://discord.com/channels/66192955777486848/497161350934560778/1141619794500649020",
 				avatar_url: "https://bridge.example.org/download/letter-avatar?letter=C&hue=90",
 				allowed_mentions: {
 					parse: ["users", "roles"]
@@ -4723,7 +4723,7 @@ test("event2message: mentioning known bridged events works (partially formatted 
 			messagesToEdit: [],
 			messagesToSend: [{
 				username: "cadence [they]",
-				content: "it was uploaded earlier in https://discord.com/channels/497159726455455754/497161350934560778/1141619794500649020",
+				content: "it was uploaded earlier in https://discord.com/channels/66192955777486848/497161350934560778/1141619794500649020",
 				avatar_url: "https://bridge.example.org/download/letter-avatar?letter=C&hue=90",
 				allowed_mentions: {
 					parse: ["users", "roles"]
@@ -4757,7 +4757,7 @@ test("event2message: mentioning known bridged events works (formatted body)", as
 			messagesToEdit: [],
 			messagesToSend: [{
 				username: "cadence [they]",
-				content: "it was uploaded earlier in https://discord.com/channels/497159726455455754/497161350934560778/1141619794500649020",
+				content: "it was uploaded earlier in https://discord.com/channels/66192955777486848/497161350934560778/1141619794500649020",
 				avatar_url: "https://bridge.example.org/download/letter-avatar?letter=C&hue=90",
 				allowed_mentions: {
 					parse: ["users", "roles"]
@@ -4791,7 +4791,7 @@ test("event2message: mentioning known bridged events works (formatted body, matr
 			messagesToEdit: [],
 			messagesToSend: [{
 				username: "cadence [they]",
-				content: "it was uploaded earlier in https://discord.com/channels/497159726455455754/497161350934560778/1141619794500649020",
+				content: "it was uploaded earlier in https://discord.com/channels/66192955777486848/497161350934560778/1141619794500649020",
 				avatar_url: "https://bridge.example.org/download/letter-avatar?letter=C&hue=90",
 				allowed_mentions: {
 					parse: ["users", "roles"]
@@ -4825,7 +4825,7 @@ test("event2message: mentioning known bridged events followed by line break and 
 			messagesToEdit: [],
 			messagesToSend: [{
 				username: "cadence [they]",
-				content: "https://discord.com/channels/497159726455455754/497161350934560778/1141619794500649020<@114147806469554185>",
+				content: "https://discord.com/channels/66192955777486848/497161350934560778/1141619794500649020<@114147806469554185>",
 				avatar_url: "https://bridge.example.org/download/letter-avatar?letter=C&hue=90",
 				allowed_mentions: {
 					parse: ["users", "roles"]
@@ -4859,7 +4859,7 @@ test("event2message: mentioning known bridged events followed by line break and 
 			messagesToEdit: [],
 			messagesToSend: [{
 				username: "cadence [they]",
-				content: "https://discord.com/channels/497159726455455754/497161350934560778/1141619794500649020<@114147806469554185>",
+				content: "https://discord.com/channels/66192955777486848/497161350934560778/1141619794500649020<@114147806469554185>",
 				avatar_url: "https://bridge.example.org/download/letter-avatar?letter=C&hue=90",
 				allowed_mentions: {
 					parse: ["users", "roles"]
@@ -4905,7 +4905,7 @@ test("event2message: mentioning unknown bridged events can approximate with time
 			messagesToEdit: [],
 			messagesToSend: [{
 				username: "cadence [they]",
-				content: "it was uploaded years ago in https://discord.com/channels/497159726455455754/497161350934560778/753895613661184000",
+				content: "it was uploaded years ago in https://discord.com/channels/66192955777486848/497161350934560778/753895613661184000",
 				avatar_url: "https://bridge.example.org/download/letter-avatar?letter=C&hue=90",
 				allowed_mentions: {
 					parse: ["users", "roles"]
@@ -4952,7 +4952,7 @@ test("event2message: mentioning unknown bridged events can approximate with time
 			messagesToEdit: [],
 			messagesToSend: [{
 				username: "cadence [they]",
-				content: "it was uploaded years ago in https://discord.com/channels/497159726455455754/497161350934560778/753895613661184000",
+				content: "it was uploaded years ago in https://discord.com/channels/66192955777486848/497161350934560778/753895613661184000",
 				avatar_url: "https://bridge.example.org/download/letter-avatar?letter=C&hue=90",
 				allowed_mentions: {
 					parse: ["users", "roles"]
@@ -5051,92 +5051,6 @@ test("event2message: mentioning events falls back to original link when server d
 		}
 	)
 	t.equal(called, 1, "getEvent should be called once")
-})
-
-test("event2message: mentioning events falls back to original link when the channel-guild isn't in cache", async t => {
-	t.equal(select("channel_room", "channel_id", {room_id: "!tnedrGVYKFNUdnegvf:tchncs.de"}).pluck().get(), "489237891895768942", "consistency check: this channel-room needs to be in the database for the test to make sense")
-	t.equal(discord.channels.get("489237891895768942"), undefined, "consistency check: this channel needs to not be in client cache for the test to make sense")
-	t.deepEqual(
-		await eventToMessage({
-			content: {
-				msgtype: "m.text",
-				body: "wrong body",
-				format: "org.matrix.custom.html",
-				formatted_body: `it was uploaded years ago in <a href="https://matrix.to/#/!tnedrGVYKFNUdnegvf:tchncs.de/$zpzx6ABetMl8BrpsFbdZ7AefVU1Y_-t97bJRJM2JyW2?via=tchncs.de">ex-room-doesnt-exist-any-more</a>`
-			},
-			event_id: "$g07oYSZFWBkxohNEfywldwgcWj1hbhDzQ1sBAKvqOOX",
-			origin_server_ts: 1688301929913,
-			room_id: "!kLRqKKUQXcibIMtOpl:cadence.moe",
-			sender: "@cadence:cadence.moe",
-			type: "m.room.message",
-			unsigned: {
-				age: 405299
-			}
-		}, {}, {}, {
-			api: {
-				/* c8 ignore next 3 */
-				async getEvent() {
-					t.fail("getEvent should not be called because it should quit early due to no channel-guild")
-				}
-			}
-		}),
-		{
-			ensureJoined: [],
-			messagesToDelete: [],
-			messagesToEdit: [],
-			messagesToSend: [{
-				username: "cadence [they]",
-				content: "it was uploaded years ago in [ex-room-doesnt-exist-any-more](<https://matrix.to/#/!tnedrGVYKFNUdnegvf:tchncs.de/$zpzx6ABetMl8BrpsFbdZ7AefVU1Y_-t97bJRJM2JyW2?via=tchncs.de>)",
-				avatar_url: "https://bridge.example.org/download/letter-avatar?letter=C&hue=90",
-				allowed_mentions: {
-					parse: ["users", "roles"]
-				}
-			}]
-		}
-	)
-})
-
-test("event2message: mentioning events falls back to original link when the channel-guild isn't in cache (matrix: uri edition)", async t => {
-	t.equal(select("channel_room", "channel_id", {room_id: "!tnedrGVYKFNUdnegvf:tchncs.de"}).pluck().get(), "489237891895768942", "consistency check: this channel-room needs to be in the database for the test to make sense")
-	t.equal(discord.channels.get("489237891895768942"), undefined, "consistency check: this channel needs to not be in client cache for the test to make sense")
-	t.deepEqual(
-		await eventToMessage({
-			content: {
-				msgtype: "m.text",
-				body: "wrong body",
-				format: "org.matrix.custom.html",
-				formatted_body: `it was uploaded years ago in <a href="matrix:roomid/tnedrGVYKFNUdnegvf:tchncs.de/e/zpzx6ABetMl8BrpsFbdZ7AefVU1Y_-t97bJRJM2JyW2?via=tchncs.de">ex-room-doesnt-exist-any-more</a>`
-			},
-			event_id: "$g07oYSZFWBkxohNEfywldwgcWj1hbhDzQ1sBAKvqOOX",
-			origin_server_ts: 1688301929913,
-			room_id: "!kLRqKKUQXcibIMtOpl:cadence.moe",
-			sender: "@cadence:cadence.moe",
-			type: "m.room.message",
-			unsigned: {
-				age: 405299
-			}
-		}, {}, {}, {
-			api: {
-				/* c8 ignore next 3 */
-				async getEvent() {
-					t.fail("getEvent should not be called because it should quit early due to no channel-guild")
-				}
-			}
-		}),
-		{
-			ensureJoined: [],
-			messagesToDelete: [],
-			messagesToEdit: [],
-			messagesToSend: [{
-				username: "cadence [they]",
-				content: "it was uploaded years ago in [ex-room-doesnt-exist-any-more](<https://matrix.to/#/!tnedrGVYKFNUdnegvf:tchncs.de/$zpzx6ABetMl8BrpsFbdZ7AefVU1Y_-t97bJRJM2JyW2?via=tchncs.de>)",
-				avatar_url: "https://bridge.example.org/download/letter-avatar?letter=C&hue=90",
-				allowed_mentions: {
-					parse: ["users", "roles"]
-				}
-			}]
-		}
-	)
 })
 
 test("event2message: link to event in an unknown room (href link)", async t => {
@@ -7282,6 +7196,48 @@ test("event2message: all unknown chess emojis are used for sprite sheet", async 
 				}
 			}],
 			ensureJoined: []
+		}
+	)
+})
+
+test("event2message: sable forwarded event link works correctly", async t => {
+	t.deepEqual(
+		await eventToMessage({
+			content: {
+				body: "Forwarded from @lavender.pet:queer.sh - view original message: https://matrix.to/#/!yN2dBCrBZv_givzIl2FTN4WK0wJhqz39avSsdr4r21o/%242ojSRlwx5_9pLApPerrP20Hsmk0mC8-dRiJqTSJfJhE?via=matrix.org&via=idtech.space&via=queer.sh\n@redacted_user2 would u be interested in doing a praying mantis inspirited design mixed with this for the alien grunt for #rad-synth",
+				format: "org.matrix.custom.html",
+				formatted_body: "<strong>Forwarded from <a href=\"https://matrix.to/#/%40lavender.pet%3Aqueer.sh\">@lavender.pet:queer.sh</a> - <a href=\"https://matrix.to/#/!yN2dBCrBZv_givzIl2FTN4WK0wJhqz39avSsdr4r21o/%242ojSRlwx5_9pLApPerrP20Hsmk0mC8-dRiJqTSJfJhE?via=matrix.org&amp;via=idtech.space&amp;via=queer.sh\">view original message</a></strong><br><blockquote><a href=\"matrix:u/_ooye_valhahazred:idtech.space\">@redacted_user2</a> would u be interested in doing a praying mantis inspirited design mixed with this for the alien grunt for <a href=\"matrix:r/librehl:matrix.org\">#rad-synth</a></blockquote>",
+				"m.mentions": {},
+				"moe.sable.message.forward": {
+					is_forwarded: true,
+					original_event_id: "$2ojSRlwx5_9pLApPerrP20Hsmk0mC8-dRiJqTSJfJhE",
+					original_event_private: false,
+					original_room_id: "!yN2dBCrBZv_givzIl2FTN4WK0wJhqz39avSsdr4r21o",
+					original_timestamp: 1796359974544,
+					v: 1
+				},
+				msgtype: "m.text",
+			},
+			event_id: "$KBn0luQcXBbm-2jgfB4IWZc1EifoikzKnnV3d1NhV1w",
+			origin_server_ts: 1796362246636,
+			room_id: "!qj4fv34C03iW-Y24EOomPYCiluIWMht9G803CDg2lN85",
+			sender: "@lavender.pet:queer.sh",
+			type: "m.room.message",
+		}),
+		{
+			ensureJoined: [],
+			messagesToDelete: [],
+			messagesToEdit: [],
+			messagesToSend: [{
+				allowed_mentions: {
+					parse: ["roles"],
+					users: []
+				},
+				avatar_url: "https://bridge.example.org/download/letter-avatar?letter=L&hue=30",
+				content: "**Forwarded from [@lavender.pet:queer.sh](<https://matrix.to/#/%40lavender.pet%3Aqueer.sh>) \\- https://discord.com/channels/622161258723934241/655847673210863637/655847673210863639**"
+					+ "\n\n> [@redacted_user2](<https://matrix.to/#/@_ooye_valhahazred:idtech.space>) would u be interested in doing a praying mantis inspirited design mixed with this for the alien grunt for [#rad-synth](<https://matrix.to/#/#librehl:matrix.org>)",
+				username: "lavender.pet"
+			}]
 		}
 	)
 })
