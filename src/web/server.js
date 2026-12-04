@@ -17,10 +17,13 @@ const pugSync = sync.require("./pug-sync")
 /** @type {import("../matrix/utils")} */
 const mUtils = sync.require("../matrix/utils")
 const {id} = require("../../addbot")
+/** @type {import("../version")} */
+const version = sync.require("../version")
 
 // Pug
 
 pugSync.addGlobals({id, h3, discord, select, from, DiscordTypes, dUtils, mUtils, icons, reg: reg.reg})
+version.version.then(v => pugSync.addGlobals({version: v})).catch(e => console.error(e))
 
 // Files
 

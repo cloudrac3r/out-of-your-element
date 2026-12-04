@@ -118,6 +118,19 @@ html(lang="en")
           --_po-arrow-fc: var(--black-100);
         }
       }
+      .spaced-list {
+        display: flex;
+        flex-wrap: wrap;
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+      }
+      .spaced-list > :not(:first-child)::before {
+        content: "";
+        border-left: 1px solid var(--black-350);
+        box-sizing: border-box;
+        margin: 0px 12px;
+      }
     +define-themed-button("matrix", "black")
   body.themed.theme-system
     header.s-topbar
@@ -158,9 +171,14 @@ html(lang="en")
     .mx-auto.w100.wmx9.py24.px8.fs-body1#content
       block body
 
-      if reg.ooye.bridge_admin_contact
+      if reg.ooye.bridge_admin_contact || version
+        - let first = true
         aside.fs-body0.mt48.pt8.bt.bc-black-350.d-inline-block
-          a(href=rel("/privacy-policy")) Privacy policy
+          ul.spaced-list
+            if reg.ooye.bridge_admin_contact
+              li: a(href=rel("/privacy-policy")) Privacy policy
+            if version
+              li #{version}
     //- Guild list popover
     script.
       document.querySelectorAll("[popovertarget]").forEach(e => {

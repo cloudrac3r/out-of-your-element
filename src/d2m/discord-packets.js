@@ -1,12 +1,13 @@
 // @ts-check
 
 const assert = require("assert").strict
-const {scheduler} = require("timers/promises")
 const passthrough = require("../passthrough")
 const {sync} = passthrough
 
 /** @type {import("../matrix/homeserver-status")} */
 const homeserverStatus = sync.require("../matrix/homeserver-status")
+/** @type {import("../version")} */
+const version = sync.require("../version")
 
 const guildReadyStatus = sync.remember(() => new class {
 	/** @type {Set<string> | null} */
@@ -100,7 +101,9 @@ async function onPacket(client, message, listen) {
 					process.stdout.write(`Connecting to homeserver... `)
 					// await guildReadyStatus.waitForAllReady() - no need, we already checked this is the last guild
 					await homeserverStatus.homeserverStatus.waitForOnline(true)
-					console.log("ok.\nReplaying past events. Welcome to Out Of Your Element.")
+					let versionString = await version.version
+					if (versionString) versionString = ` ${versionString}`
+					console.log(`ok.\nReplaying past events. Welcome to Out Of Your Element${versionString}.`)
 				} else {
 					await guildReadyStatus.waitForAllReady()
 					await homeserverStatus.homeserverStatus.waitForOnline(false)

@@ -41,6 +41,9 @@ passthrough.as = as
 const power = require("./src/matrix/power.js")
 sync.require("./src/m2d/event-dispatcher")
 
+/** @type {import("./src/version")} */
+const version = sync.require("./src/version")
+
 ;(async () => {
 	await migrate.migrate(db)
 	process.stdout.write("Connecting to Discord... ")
