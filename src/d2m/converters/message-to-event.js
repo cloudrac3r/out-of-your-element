@@ -38,15 +38,16 @@ function getDiscordParseCallbacks(message, guild, useHTML, spoilers = []) {
 	return {
 		/** @param {{id: string, type: "discordUser"}} node */
 		user: node => {
-			const mxid = select("sim", "mxid", {user_id: node.id}).pluck().get()
+			const row = select("sim", ["mxid", "username"], {user_id: node.id}).get()
 			const interactionMetadata = message.interaction_metadata
 			const username = message.mentions?.find(ment => ment.id === node.id)?.username
 				|| message.referenced_message?.mentions?.find(ment => ment.id === node.id)?.username
 				|| (interactionMetadata?.user.id === node.id ? interactionMetadata.user.username : null)
 				|| (message.author?.id === node.id ? message.author.username : null)
+				|| row?.username
 				|| "unknown-user"
-			if (mxid && useHTML) {
-				return tag`<a href="https://matrix.to/#/${mxid}">@${username}</a>`
+			if (row?.mxid && useHTML) {
+				return tag`<a href="https://matrix.to/#/${row.mxid}">@${username}</a>`
 			} else {
 				return useHTML ? tag`@${username}:` : `@${username}:`
 			}

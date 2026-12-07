@@ -148,5 +148,7 @@ Total transitive production dependencies: 114
     * Using major version 1. Version 2 has been stuck as **release candidates for months**, and all the code comments are Claude.
 * htmx.org
     * Using major version 2. Version 4 exists, and **I'd be okay updating to it**, but the author changed a lot and the entire site would need to be re-tested.
+* lru-cache
+    * Using 11.5.3. The author started using LLMs in 11.5.4.
 * try-to-catch
     * Using 4.0.5. Version 4.1.0 added annoying types and has no benefit.

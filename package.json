@@ -44,7 +44,7 @@
     "h3": "^1.15.10",
     "heatsync": "^3.3.0",
     "htmx.org": "^2.0.4",
-    "lru-cache": "^11.0.2",
+    "lru-cache": "11.5.3",
     "mime-types": "^3.0.2",
     "prettier-bytes": "^1.0.4",
     "sharp": "^0.35.3",
