@@ -56,7 +56,8 @@
     "zod": "^4.0.17"
   },
   "overrides": {
-    "glob@<11.1": "^12"
+    "glob@<14.0.5": "^15",
+	 "minimatch@<11.0.7": "^11.0.10"
   },
   "devDependencies": {
     "@cloudrac3r/tap-dot": "^2.0.3",
