@@ -79,7 +79,7 @@ function rejectCrossSiteRequest(event) {
  */
 function rejectUrlPreviewer(event) {
 	const userAgent = getRequestHeader(event, "User-Agent")
-	if (userAgent?.match(/bot|matrix|tuwunel/i)) throw createError({status: 400, data: "Sorry URL previewer, you can't have this URL."})
+	if (userAgent?.match(/bot|matrix|tuwunel|continuwuity|preview|facebook|sable/i)) throw createError({status: 400, data: "Sorry URL previewer, you can't have this URL."})
 }
 
 function rejectInvalidNextUrl(next) {
