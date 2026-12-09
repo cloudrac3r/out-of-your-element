@@ -335,8 +335,12 @@ function getFormattedInteraction(interaction, isThinkingInteraction) {
 function mergeTextEvents(newEvents, events, forceSameMsgtype, forceMerge = false) {
 	let prev = events.at(-1)
 	for (const ne of newEvents) {
-		const isAllText = prev?.body && prev?.formatted_body && ["m.text", "m.notice"].includes(ne.msgtype) && ["m.text", "m.notice"].includes(prev?.msgtype)
-		const typesPermitted = !forceSameMsgtype || ne?.msgtype === prev?.msgtype
+		if (!prev) {
+			events.push(ne)
+			continue
+		}
+		const isAllText = prev.body && prev.formatted_body && ["m.text", "m.notice"].includes(ne.msgtype) && ["m.text", "m.notice"].includes(prev.msgtype)
+		const typesPermitted = !forceSameMsgtype || ne?.msgtype === prev.msgtype
 		if (isAllText && typesPermitted) {
 			const rep = new mxUtils.MatrixStringBuilder()
 			rep.body = prev.body
@@ -982,142 +986,17 @@ async function messageToEvent(message, guild, options = {}, di) {
 		mergeTextEvents(attachmentEvents, events, false)
 	}
 
-	// Then components
-	// Shift component-type URL embeds here too
-	const componentEmbeds = dUtils.filterTo(message.embeds || [], e => e.type !== "components")
-	message.components ??= []
-	message.components.push(...componentEmbeds.map(e => e.components).flat(1))
-	if (message.components?.length) {
-		const stack = new mxUtils.MatrixStringBuilderStack()
-		/** @param {DiscordTypes.APIMessageComponent} component */
-		async function processComponent(component) {
-			// Standalone components
-			if (component.type === DiscordTypes.ComponentType.TextDisplay) {
-				const {body, html} = await transformContent(component.content)
-				stack.msb.addParagraph(body, html)
-			}
-			else if (component.type === DiscordTypes.ComponentType.Separator) {
-				stack.msb.addParagraph("----", "<hr>")
-			}
-			else if (component.type === DiscordTypes.ComponentType.File) {
-				/** @type {{[k in keyof DiscordTypes.APIUnfurledMediaItem]-?: NonNullable<DiscordTypes.APIUnfurledMediaItem[k]>}} */ // @ts-ignore
-				const file = component.file
-				assert(component.name && component.size && file.content_type)
-				const ev = await attachmentToEvent({}, {
-					filename: component.name,
-					content_type: file.content_type,
-					size: component.size,
-					url: file.url,
-					height: file.height,
-					width: file.width,
-				}, true, {fetch: di?.fetch})
-				stack.msb.addLine(ev.body, ev.formatted_body)
-			}
-			else if (component.type === DiscordTypes.ComponentType.MediaGallery) {
-				const description = component.items.length === 1 ? component.items[0].description || "Image:" : "Image gallery:"
-				const images = component.items.map(item => {
-					const publicURL = dUtils.getPublicUrlForCdn(item.media.url)
-					return {
-						url: publicURL,
-						estimatedName: item.media.url.match(/\/([^/?]+)(\?|$)/)?.[1] || publicURL
-					}
-				})
-				stack.msb.addLine(`🖼️ ${description} ${images.map(i => i.url).join(", ")}`, tag`🖼️ ${description} $${images.map(i => tag`<a href="${i.url}">${i.estimatedName}</a>`).join(", ")}`)
-			}
-			// string select, text input, user select, role select, mentionable select, channel select
-
-			// Components that can have things nested
-			else if (component.type === DiscordTypes.ComponentType.Container) {
-				// May contain action row, text display, section, media gallery, separator, file
-				stack.bump()
-				for (const innerComponent of component.components) {
-					await processComponent(innerComponent)
-				}
-				let {body, formatted_body} = stack.shift().get()
-				body = body.split("\n").map(l => "| " + l).join("\n")
-				formatted_body = `<blockquote>${formatted_body}</blockquote>`
-				if (stack.msb.body) stack.msb.body += "\n\n"
-				stack.msb.add(body, formatted_body)
-			}
-			else if (component.type === DiscordTypes.ComponentType.Section) {
-				// May contain text display, possibly more in the future
-				// Accessory may be button or thumbnail
-				stack.bump()
-				for (const innerComponent of component.components) {
-					await processComponent(innerComponent)
-				}
-				if (component.accessory) {
-					stack.bump()
-					await processComponent(component.accessory)
-					const {body, formatted_body} = stack.shift().get()
-					stack.msb.addLine(body, formatted_body)
-				}
-				const {body, formatted_body} = stack.shift().get()
-				stack.msb.addParagraph(body, formatted_body)
-			}
-			else if (component.type === DiscordTypes.ComponentType.ActionRow) {
-				const linkButtons = component.components.filter(c => c.type === DiscordTypes.ComponentType.Button && c.style === DiscordTypes.ButtonStyle.Link)
-				if (linkButtons.length) {
-					stack.msb.addLine("")
-					for (const linkButton of linkButtons) {
-						await processComponent(linkButton)
-					}
-				}
-			}
-			// Components that can only be inside things
-			else if (component.type === DiscordTypes.ComponentType.Thumbnail) {
-				// May only be a section accessory
-				stack.msb.add(`🖼️ ${component.media.url}`, tag`🖼️ <a href="${component.media.url}">${component.media.url}</a>`)
-			}
-			else if (component.type === DiscordTypes.ComponentType.Button) {
-				// May only be a section accessory or in an action row (up to 5)
-				if (component.style === DiscordTypes.ButtonStyle.Link) {
-					assert(component.label) // required for Discord to validate link buttons
-					const link = await transformContentMessageLinks(component.url)
-					stack.msb.add(`[${component.label} ${link}] `, tag`<a href="${link}">${component.label}</a> `)
-				}
-			}
-
-			// Not handling file upload or label because they are modal-only components
-		}
-
-		for (const component of message.components) {
-			await processComponent(component)
-		}
-
-		const {body, formatted_body} = stack.msb.get()
-		if (body.trim().length) {
-			// Create new message if Components V2 (cannot have regular content)
-			if ((message.flags ?? 0) & DiscordTypes.MessageFlags.IsComponentsV2) {
-				await addTextEvent(body, formatted_body, "m.text")
-			}
-			// Add as m.notice if component URL preview
-			else if (componentEmbeds.length) {
-				mergeTextEvents([{
-					msgtype: "m.notice",
-					body,
-					format: "org.matrix.custom.html",
-					formatted_body,
-					"m.mentions": mentions
-				}], events, true, false)
-			}
-			// Add to existing message if legacy components https://docs.discord.com/developers/components/reference#legacy-message-component-behavior
-			else {
-				mergeTextEvents([{
-					msgtype: "m.text",
-					body,
-					format: "org.matrix.custom.html",
-					formatted_body
-				}], events, false, true)
-			}
-		}
-	}
-
 	// Then polls
 	if (message.poll) {
 		const pollEvent = await pollToEvent(message.poll)
 		events.push(pollEvent)
 	}
+
+	// Shift component-type URL embeds to components to deal with later
+	/** @ts-ignore @type {(DiscordTypes.APIEmbed & {components: DiscordTypes.APIComponentEmbedContainer[]})[]} */
+	const componentEmbeds = dUtils.filterTo(message.embeds || [], e => e.type !== "components")
+	message.components ??= []
+	message.components.push(...componentEmbeds.map(e => e.components).flat(1))
 
 	// Then embeds
 	for (const embed of message.embeds || []) {
@@ -1281,6 +1160,133 @@ async function messageToEvent(message, guild, options = {}, di) {
 			}
 		}))
 		events.push(...stickerEvents)
+	}
+
+	// Then components
+	if (message.components?.length) {
+		const stack = new mxUtils.MatrixStringBuilderStack()
+		/** @param {DiscordTypes.APIMessageComponent} component */
+		async function processComponent(component) {
+			// Standalone components
+			if (component.type === DiscordTypes.ComponentType.TextDisplay) {
+				const {body, html} = await transformContent(component.content)
+				stack.msb.addParagraph(body, html)
+			}
+			else if (component.type === DiscordTypes.ComponentType.Separator) {
+				stack.msb.addParagraph("----", "<hr>")
+			}
+			else if (component.type === DiscordTypes.ComponentType.File) {
+				/** @type {{[k in keyof DiscordTypes.APIUnfurledMediaItem]-?: NonNullable<DiscordTypes.APIUnfurledMediaItem[k]>}} */ // @ts-ignore
+				const file = component.file
+				assert(component.name && component.size && file.content_type)
+				const ev = await attachmentToEvent({}, {
+					filename: component.name,
+					content_type: file.content_type,
+					size: component.size,
+					url: file.url,
+					height: file.height,
+					width: file.width,
+				}, true, {fetch: di?.fetch})
+				stack.msb.addLine(ev.body, ev.formatted_body)
+			}
+			else if (component.type === DiscordTypes.ComponentType.MediaGallery) {
+				const description = component.items.length === 1 ? component.items[0].description || "Image:" : "Image gallery:"
+				const images = component.items.map(item => {
+					const publicURL = dUtils.getPublicUrlForCdn(item.media.url)
+					return {
+						url: publicURL,
+						estimatedName: item.media.url.match(/\/([^/?]+)(\?|$)/)?.[1] || publicURL
+					}
+				})
+				stack.msb.addLine(`🖼️ ${description} ${images.map(i => i.url).join(", ")}`, tag`🖼️ ${description} $${images.map(i => tag`<a href="${i.url}">${i.estimatedName}</a>`).join(", ")}`)
+			}
+			// string select, text input, user select, role select, mentionable select, channel select
+
+			// Components that can have things nested
+			else if (component.type === DiscordTypes.ComponentType.Container) {
+				// May contain action row, text display, section, media gallery, separator, file
+				stack.bump()
+				for (const innerComponent of component.components) {
+					await processComponent(innerComponent)
+				}
+				let {body, formatted_body} = stack.shift().get()
+				body = body.split("\n").map(l => "| " + l).join("\n")
+				formatted_body = `<blockquote>${formatted_body}</blockquote>`
+				if (stack.msb.body) stack.msb.body += "\n\n"
+				stack.msb.add(body, formatted_body)
+			}
+			else if (component.type === DiscordTypes.ComponentType.Section) {
+				// May contain text display, possibly more in the future
+				// Accessory may be button or thumbnail
+				stack.bump()
+				for (const innerComponent of component.components) {
+					await processComponent(innerComponent)
+				}
+				if (component.accessory) {
+					stack.bump()
+					await processComponent(component.accessory)
+					const {body, formatted_body} = stack.shift().get()
+					stack.msb.addLine(body, formatted_body)
+				}
+				const {body, formatted_body} = stack.shift().get()
+				stack.msb.addParagraph(body, formatted_body)
+			}
+			else if (component.type === DiscordTypes.ComponentType.ActionRow) {
+				const linkButtons = component.components.filter(c => c.type === DiscordTypes.ComponentType.Button && c.style === DiscordTypes.ButtonStyle.Link)
+				if (linkButtons.length) {
+					stack.msb.addLine("")
+					for (const linkButton of linkButtons) {
+						await processComponent(linkButton)
+					}
+				}
+			}
+			// Components that can only be inside things
+			else if (component.type === DiscordTypes.ComponentType.Thumbnail) {
+				// May only be a section accessory
+				stack.msb.add(`🖼️ ${component.media.url}`, tag`🖼️ <a href="${component.media.url}">${component.media.url}</a>`)
+			}
+			else if (component.type === DiscordTypes.ComponentType.Button) {
+				// May only be a section accessory or in an action row (up to 5)
+				if (component.style === DiscordTypes.ButtonStyle.Link) {
+					assert(component.label) // required for Discord to validate link buttons
+					const link = await transformContentMessageLinks(component.url)
+					stack.msb.add(`[${component.label} ${link}] `, tag`<a href="${link}">${component.label}</a> `)
+				}
+			}
+
+			// Not handling file upload or label because they are modal-only components
+		}
+
+		for (const component of message.components) {
+			await processComponent(component)
+		}
+
+		const {body, formatted_body} = stack.msb.get()
+		if (body.trim().length) {
+			// Create new message if Components V2 (cannot have regular content)
+			if ((message.flags ?? 0) & DiscordTypes.MessageFlags.IsComponentsV2) {
+				await addTextEvent(body, formatted_body, "m.text")
+			}
+			// Add as m.notice if component URL preview
+			else if (componentEmbeds.length) {
+				mergeTextEvents([{
+					msgtype: "m.notice",
+					body,
+					format: "org.matrix.custom.html",
+					formatted_body,
+					"m.mentions": mentions
+				}], events, true, false)
+			}
+			// Add to existing message if legacy components https://docs.discord.com/developers/components/reference#legacy-message-component-behavior
+			else {
+				mergeTextEvents([{
+					msgtype: "m.text",
+					body,
+					format: "org.matrix.custom.html",
+					formatted_body
+				}], events, false, true)
+			}
+		}
 	}
 
 	// If d->m URL previews are disabled then use default server side generation instead

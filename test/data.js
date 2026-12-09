@@ -5865,6 +5865,58 @@ module.exports = {
 				application_id: "466378653216014359",
 				webhook_id: "1195662438662680720"
 			}
+		},
+		legacy_components_with_embed: {
+			author: {
+				bot: true,
+				discriminator: "0111",
+				id: "368362411591204865",
+				username: "Melijn",
+			},
+			channel_id: "851451272813084714",
+			components: [
+				{
+					components: [
+						{
+							custom_id: "help_list",
+							id: "0,0",
+							label: "command list",
+							style: 1,
+							type: 2
+						},
+						{
+							id: "0,1",
+							label: "Privacy Policy",
+							style: 5,
+							type: 2,
+							url: "https://melijn.com/legal"
+						}
+					],
+					id: "0",
+					type: 1
+				}
+			],
+			content: "",
+			embeds: [
+				{
+					color: 13369432,
+					fields: [],
+					footer: {
+						text: "@Melijn#0111 is always a valid prefix"
+					},
+					id: "embed_289",
+					description: "__**Prefix:**__ `&`\n__**Commands:**__ `&help list` or on the **[website](https://melijn.com/commands)**\n__**Invite:**__ **[link](https://melijn.com/invite)**\n\n**Command Help:** `&help <command*>` -> `&help play`",
+					title: "Help Menu",
+					type: "rich"
+				}
+			],
+			flags: 0,
+			id: "930887953792794755",
+			sticker_items: [],
+			timestamp: "2022-01-12T18:16:23.246Z",
+			tts: false,
+			type: 0,
+			webhook_id: null
 		}
 	},
 	message_update: {
