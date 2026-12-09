@@ -49,6 +49,7 @@ test("message2event: pk reply to matrix is converted to native matrix reply", as
 				"@cadence:cadence.moe"
 			]
 		},
+		"m.url_previews": [],
 		msgtype: "m.text",
 		body: "this is a reply",
 		"m.relates_to": {
@@ -75,6 +76,7 @@ test("message2event: pk reply to discord is converted to native matrix reply", a
 	t.deepEqual(events, [{
 		$type: "m.room.message",
 		msgtype: "m.text",
+		"m.url_previews": [],
 		"m.mentions": {},
 		body: "this is a reply",
 		"m.relates_to": {
@@ -112,6 +114,7 @@ test("message2event: pk reply to matrix attachment is converted to native matrix
 		"m.mentions": {
 			user_ids: ["@ampflower:matrix.org"]
 		},
+		"m.url_previews": [],
 		body: "Cat nod",
 		"m.relates_to": {
 			"m.in_reply_to": {

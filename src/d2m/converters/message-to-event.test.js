@@ -36,6 +36,7 @@ test("message2event: simple plaintext", async t => {
 	const events = await messageToEvent(data.message.simple_plaintext, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "ayy lmao"
@@ -46,6 +47,7 @@ test("message2event: simple plaintext with quotes", async t => {
 	const events = await messageToEvent(data.message.simple_plaintext_with_quotes, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: `then he said, "you and her aren't allowed in here!"`
@@ -56,6 +58,7 @@ test("message2event: simple user mention", async t => {
 	const events = await messageToEvent(data.message.simple_user_mention, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "@crunch god: Tell me about Phil, renowned martial arts master and creator of the Chin Trick",
@@ -83,6 +86,7 @@ test("message2event: simple room mention", async t => {
 	})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "#worm-farm",
@@ -111,6 +115,7 @@ test("message2event: simple room link", async t => {
 	})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "#worm-farm",
@@ -139,6 +144,7 @@ test("message2event: nicked room mention", async t => {
 	})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "#main",
@@ -152,6 +158,7 @@ test("message2event: unknown room mention", async t => {
 	const events = await messageToEvent(data.message.unknown_room_mention, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "#unknown-channel [channel from an unbridged server]"
@@ -162,6 +169,7 @@ test("message2event: unbridged room mention", async t => {
 	const events = await messageToEvent(data.message.unbridged_room_mention, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "#bad-boots-prison [channel not bridged]"
@@ -172,6 +180,7 @@ test("message2event: simple role mentions", async t => {
 	const events = await messageToEvent(data.message.simple_role_mentions, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "I'm just @!!DLCS!!: testing a few role pings @Master Wonder Mage: don't mind me",
@@ -184,6 +193,7 @@ test("message2event: manually constructed unknown roles should use fallback", as
 	const events = await messageToEvent(data.message.unknown_role, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "I'm just @&4 testing a few role pings <@&B> don't mind me",
@@ -196,6 +206,7 @@ test("message2event: simple game mentions", async t => {
 	const events = await messageToEvent(data.message.simple_game_mention, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "do you play Minecraft"
@@ -220,6 +231,7 @@ test("message2event: timestamps", async t => {
 			+ `<br><a href="https://bridge.example.org/time/1791106448/T"><time data-style="T" datetime="2026-10-04T09:34:08.000Z">9:34:08 am (UTC)</time></a>`
 			+ `<br><a href="https://bridge.example.org/time/1791019800/R"><time data-style="R" datetime="2026-10-03T09:30:00.000Z">3 October 2026 at 9:30 am (UTC)</time></a>`
 			+ `<br><a href="https://bridge.example.org/time/1798153200/R"><time data-style="R" datetime="2026-12-24T23:00:00.000Z">24 December 2026 at 11:00 pm (UTC)</time></a>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -243,6 +255,7 @@ test("message2event: simple message link", async t => {
 	})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "https://matrix.to/#/!kLRqKKUQXcibIMtOpl:cadence.moe/$X16nfVks1wsrhq4E9SSLiqrf2N8KD0erD0scZG7U5xg?via=cadence.moe&via=super.invalid",
@@ -279,6 +292,7 @@ test("message2event: message link that OOYE doesn't know about", async t => {
 	})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "Me: I'll scroll up to find a certain message I'll send\n_scrolls up and clicks message links for god knows how long_\n_completely forgets what they were looking for and simply begins scrolling up to find some fun moments_\n_stumbles upon:_ "
@@ -317,6 +331,7 @@ test("message2event: message timestamp failed to fetch", async t => {
 	})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "Me: I'll scroll up to find a certain message I'll send\n_scrolls up and clicks message links for god knows how long_\n_completely forgets what they were looking for and simply begins scrolling up to find some fun moments_\n_stumbles upon:_ "
@@ -332,6 +347,7 @@ test("message2event: message link from another server", async t => {
 	const events = await messageToEvent(data.message.message_link_from_another_server, data.guild.general)
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "Neither of these servers are known to OOYE: https://discord.com/channels/111/222/333 [event is from another server] https://canary.discordapp.com/channels/444/555/666 [event is from another server]",
@@ -345,6 +361,7 @@ test("message2event: attachment with no content", async t => {
 	const events = await messageToEvent(data.message.attachment_no_content, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.image",
 		url: "mxc://cadence.moe/qXoZktDqNtEGuOCZEADAMvhM",
@@ -364,6 +381,7 @@ test("message2event: spoiler attachment", async t => {
 	const events = await messageToEvent(data.message.spoiler_attachment, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "📄 Uploaded SPOILER file: https://bridge.example.org/download/discordcdn/1100319550446252084/1147465564307079258/SPOILER_69-GNDP-CADENCE.nfs.gci?spoiler=yes (74 KB)",
@@ -376,11 +394,13 @@ test("message2event: stickers", async t => {
 	const events = await messageToEvent(data.message.sticker, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "can have attachments too"
 	}, {
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.image",
 		url: "mxc://cadence.moe/ZDCNYnkPszxGKgObUIFmvjus",
@@ -395,6 +415,7 @@ test("message2event: stickers", async t => {
 		},
 	}, {
 		$type: "m.sticker",
+		"m.url_previews": [],
 		"m.mentions": {},
 		body: "pomu puff - damn that tiny lil bitch really chuffing. puffing that fat ass dart",
 		info: {
@@ -410,6 +431,7 @@ test("message2event: lottie sticker", async t => {
 	const events = await messageToEvent(data.message.lottie_sticker, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.sticker",
+		"m.url_previews": [],
 		"m.mentions": {},
 		body: "8",
 		info: {
@@ -425,11 +447,13 @@ test("message2event: skull webp attachment with content", async t => {
 	const events = await messageToEvent(data.message.skull_webp_attachment_with_content, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "Image"
 	}, {
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.image",
 		body: "skull.webp",
@@ -454,11 +478,13 @@ test("message2event: reply to skull webp attachment with content", async t => {
 				event_id: "$oLyUTyZ_7e_SUzGNWZKz880ll9amLZvXGbArJCKai2Q"
 			}
 		},
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "Reply"
 	}, {
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.image",
 		body: "RDT_20230704_0936184915846675925224905.jpg",
@@ -499,6 +525,7 @@ test("message2event: simple reply to matrix user", async t => {
 				"@cadence:cadence.moe"
 			]
 		},
+		"m.url_previews": [],
 		msgtype: "m.text",
 		body: "Reply"
 	}])
@@ -529,6 +556,7 @@ test("message2event: simple reply to matrix user, reply fallbacks disabled", asy
 				"@cadence:cadence.moe"
 			]
 		},
+		"m.url_previews": [],
 		msgtype: "m.text",
 		body: "Reply"
 	}])
@@ -561,6 +589,7 @@ test("message2event: reply to matrix user with mention", async t => {
 				"@cadence:cadence.moe"
 			]
 		},
+		"m.url_previews": [],
 		msgtype: "m.text",
 		body: "kys"
 	}])
@@ -592,6 +621,7 @@ test("message2event: reply with a video", async t => {
 			size: 860559,
 			w: 480,
 		},
+		"m.url_previews": [],
 		"m.mentions": {},
 		"m.relates_to": {
 			"m.in_reply_to": {
@@ -613,6 +643,7 @@ test("message2event: voice message", async t => {
         mimetype: "audio/ogg",
         size: 10584,
 		},
+      "m.url_previews": [],
       "m.mentions": {},
       msgtype: "m.audio",
       url: "mxc://cadence.moe/MRRPDggXQMYkrUjTpxQbmcxB"
@@ -625,6 +656,7 @@ test("message2event: misc file", async t => {
 		$type: "m.room.message",
 		msgtype: "m.text",
 		body: "final final final revised draft",
+		"m.url_previews": [],
 		"m.mentions": {}
 	}, {
 		$type: "m.room.message",
@@ -635,6 +667,7 @@ test("message2event: misc file", async t => {
 			mimetype: "text/plain; charset=utf-8",
 			size: 2274
 		},
+      "m.url_previews": [],
       "m.mentions": {},
       msgtype: "m.file",
       url: "mxc://cadence.moe/HnQIYQmmlIKwOQsbFsIGpzPP"
@@ -673,6 +706,7 @@ test("message2event: simple reply in thread to a matrix user's reply", async t =
 		"m.mentions": {
 			user_ids: ["@cadence:cadence.moe"]
 		},
+		"m.url_previews": [],
 		msgtype: "m.text",
       body: "Well, they don't seem to..."
 	}])
@@ -710,6 +744,7 @@ test("message2event: infinidoge's reply to ami's matrix smalltext reply to infin
 		"m.mentions": {
 			user_ids: ["@ami:the-apothecary.club"]
 		},
+		"m.url_previews": [],
 		msgtype: "m.text",
       body: `Most likely`
 	}])
@@ -747,6 +782,7 @@ test("message2event: infinidoge's reply to ami's matrix smalltext singleline rep
 		"m.mentions": {
 			user_ids: ["@ami:the-apothecary.club"]
 		},
+		"m.url_previews": [],
 		msgtype: "m.text",
       body: `Most likely`
 	}])
@@ -762,6 +798,7 @@ test("message2event: reply to a Discord message that wasn't bridged", async t =>
 			+ `\n\nenigmatic`,
       format: "org.matrix.custom.html",
       formatted_body: `<blockquote>In reply to a 1-day-old unbridged message from Occimyy:<br>BILLY BOB THE GREAT</blockquote>enigmatic`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -774,6 +811,7 @@ test("message2event: reply to a Discord member join (who didn't join on Matrix)"
 		body: "> PEASANT!! joined the room\n\nwhen the broke friend who we pay to bring food shows up at the medieval lord party",
 		format: "org.matrix.custom.html",
 		formatted_body: "<blockquote><strong>PEASANT!!</strong> joined the room</blockquote>when the broke friend who we pay to bring food shows up at the medieval lord party",
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -787,6 +825,7 @@ test("message2event: reply to a Discord member join (who did join on Matrix)", a
 		body: "> PEASANT!! joined the room\n\nwhen the broke friend who we pay to bring food shows up at the medieval lord party",
 		format: "org.matrix.custom.html",
 		formatted_body: `<blockquote><a href="https://matrix.to/#/@_ooye_peasant321_76775:cadence.moe">PEASANT!!</a> joined the room</blockquote>when the broke friend who we pay to bring food shows up at the medieval lord party`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -846,6 +885,7 @@ test("message2event: simple written @mention for matrix user", async t => {
 				"@she_who_brings_destruction:cadence.moe"
 			]
 		},
+		"m.url_previews": [],
 		msgtype: "m.text",
 		body: "@ash do you need anything from the store btw as I'm heading there after gym",
 		format: "org.matrix.custom.html",
@@ -895,6 +935,7 @@ test("message2event: many written @mentions for matrix users", async t => {
 				"@cadence:cadence.moe"
 			]
 		},
+		"m.url_previews": [],
 		msgtype: "m.text",
 		body: "@Cadence, tell me about @Phil, the creator of the Chin Trick, who has become ever more powerful under the mentorship of @botrac4r and @huck",
 		format: "org.matrix.custom.html",
@@ -947,6 +988,7 @@ test("message2event: written @mentions may match part of the name", async t => {
 				"@secret:cadence.moe",
 			]
 		},
+		"m.url_previews": [],
 		msgtype: "m.text",
 		body: "I wonder if @cadence saw this?",
 		format: "org.matrix.custom.html",
@@ -998,6 +1040,7 @@ test("message2event: written @mentions may match part of the mxid", async t => {
 				"@huckleton:cadence.moe",
 			]
 		},
+		"m.url_previews": [],
 		msgtype: "m.text",
 		body: "I wonder if @huck saw this?",
 		format: "org.matrix.custom.html",
@@ -1012,6 +1055,7 @@ test("message2event: written @mentions do not match in URLs", async t => {
 	}, data.guild.general, {}, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "the fucking around with pixel composer continues https://pub.mastodon.sleeping.town/@exa/116037641900024965",
@@ -1027,6 +1071,7 @@ test("message2event: written @mentions do not match in inline code", async t => 
 	}, data.guild.general, {}, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "`public @Nullable EntityType<?>`",
@@ -1042,6 +1087,7 @@ test("message2event: written @mentions do not match in code block", async t => {
 	}, data.guild.general, {}, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "```java\npublic @Nullable EntityType<?>\n```",
@@ -1094,6 +1140,7 @@ test("message2event: entire message may match elaborate display name", async t =
 				"@wa:cadence.moe",
 			]
 		},
+		"m.url_previews": [],
 		msgtype: "m.text",
 		body: "@Cadence, Maid of Creation, Eye of Clarity, Empress of Hope ☆",
 		format: "org.matrix.custom.html",
@@ -1107,6 +1154,7 @@ test("message2event: spoilers are removed from plaintext body", async t => {
 	})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "[spoiler]",
@@ -1127,6 +1175,7 @@ test("message2event: very large attachment is linked instead of being uploaded",
 	})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "hey\n📄 Uploaded file: https://bridge.example.org/download/discordcdn/123/456/789.mega (100 MB)",
@@ -1159,6 +1208,7 @@ test("message2event: very large png is converted to webp for upload", async t =>
 	})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.image",
 		body: "855064e9-bdae-487a-a497-c662bd510487.webp",
@@ -1201,6 +1251,7 @@ test("message2event: multiple attachments are combined into the same event where
 	})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "hey"
@@ -1214,6 +1265,7 @@ test("message2event: multiple attachments are combined into the same event where
 			+ `<br>📄 Uploaded file: <a href="https://bridge.example.org/download/discordcdn/123/456/789.mega">hey.jpg</a> (100 MB)`
 	}, {
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.file",
 		body: "my enemies.txt",
@@ -1231,6 +1283,7 @@ test("message2event: type 4 channel name change", async t => {
 	const events = await messageToEvent(data.special_message.thread_name_change, data.guild.general)
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.emote",
 		body: "changed the channel name to **worming**",
@@ -1243,11 +1296,13 @@ test("message2event: type 12 channel follow add", async t => {
 	const events = await messageToEvent(data.special_message.channel_follow_add, data.guild.general)
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.emote",
 		body: "set this room to receive announcements from PluralKit #downtime",
 		format: "org.matrix.custom.html",
 		formatted_body: "set this room to receive announcements from <strong>PluralKit #downtime</strong>",
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -1259,6 +1314,7 @@ test("message2event: thread start message reference", async t => {
 				"type": "m.room.message",
 				"sender": "@_ooye_kyuugryphon:cadence.moe",
 				"content": {
+					"m.url_previews": [],
 					"m.mentions": {},
 					"msgtype": "m.text",
 					"body": "layer 4"
@@ -1271,6 +1327,7 @@ test("message2event: thread start message reference", async t => {
 		$sender: null,
 		msgtype: "m.text",
 		body: "layer 4",
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -1279,6 +1336,7 @@ test("message2event: single large bridged emoji", async t => {
 	const events = await messageToEvent(data.message.single_emoji, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: ":hippo:",
@@ -1291,6 +1349,7 @@ test("message2event: mid-message small bridged emoji", async t => {
 	const events = await messageToEvent(data.message.surrounded_emoji, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "h is for :hippo:!",
@@ -1303,6 +1362,7 @@ test("message2event: emoji that hasn't been registered yet", async t => {
 	const events = await messageToEvent(data.message.not_been_registered_emoji, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: ":Yeah:",
@@ -1315,6 +1375,7 @@ test("message2event: emojihax", async t => {
 	const events = await messageToEvent(data.message.emojihax, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "I only violate the don't modify our console part of terms of service :troll:",
@@ -1327,6 +1388,7 @@ test("message2event: emoji triple long name", async t => {
 	const events = await messageToEvent(data.message.emoji_triple_long_name, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: ":brillillillilliant_move::brillillillilliant_move::brillillillilliant_move:",
@@ -1342,6 +1404,7 @@ test("message2event: crossposted announcements say where they are crossposted fr
 	const events = await messageToEvent(data.special_message.crosspost_announcement, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.text",
 		body: "[↷ Chewey Bot Official Server #announcements]\nAll text based commands are now inactive on Chewey Bot\nTo continue using commands you'll need to use them as slash commands",
@@ -1356,6 +1419,7 @@ test("message2event: @everyone", async t => {
 		$type: "m.room.message",
 		msgtype: "m.text",
 		body: "@room",
+		"m.url_previews": [],
 		"m.mentions": {
 			room: true
 		}
@@ -1368,6 +1432,7 @@ test("message2event: @here", async t => {
 		$type: "m.room.message",
 		msgtype: "m.text",
 		body: "@room",
+		"m.url_previews": [],
 		"m.mentions": {
 			room: true
 		}
@@ -1382,6 +1447,7 @@ test("message2event: @everyone without permission", async t => {
 		body: "@everyone <-- this is testing that it DOESN'T mention. if this mentions everyone then my apologies.",
 		format: "org.matrix.custom.html",
 		formatted_body: "@everyone &lt;-- this is testing that it DOESN'T mention. if this mentions everyone then my apologies.",
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -1394,6 +1460,7 @@ test("message2event: @here without permission", async t => {
 		body: "@here <-- this is testing that it DOESN'T mention. if this mentions people then my apologies.",
 		format: "org.matrix.custom.html",
 		formatted_body: "@here &lt;-- this is testing that it DOESN'T mention. if this mentions people then my apologies.",
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -1406,6 +1473,7 @@ test("message2event: @everyone within a link", async t => {
 		body: "https://github.com/@everyone",
 		format: "org.matrix.custom.html",
 		formatted_body: `<a href="https://github.com/@everyone">https://github.com/@everyone</a>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -1418,6 +1486,7 @@ test("message2event: forwarded image", async t => {
 			body: "[↷ Forwarded message]",
 			format: "org.matrix.custom.html",
 			formatted_body: "↷ <em>Forwarded message</em>",
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.notice",
 		},
@@ -1432,6 +1501,7 @@ test("message2event: forwarded image", async t => {
 				size: 2965649,
 				w: 300,
 			},
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.image",
 			url: "mxc://cadence.moe/qDAotmebTfEIfsAIVCEZptLh",
@@ -1461,6 +1531,7 @@ test("message2event: constructed forwarded message", async t => {
 			format: "org.matrix.custom.html",
 			formatted_body: `↷ <em>Forwarded from wonderland <a href="https://matrix.to/#/!qzDBLKlildpzrrOnFZ:cadence.moe/$tBIT8mO7XTTCgIINyiAIy6M2MSoPAdJenRl_RLyYuaE?via=cadence.moe&amp;via=matrix.org">[jump to event]</a></em>`
 				+ `<br><blockquote>What's cooking, good looking? <img data-mx-emoticon height="32" src="mxc://cadence.moe/WbYqNlACRuicynBfdnPYtmvc" title=":hipposcope:" alt=":hipposcope:"></blockquote>`,
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.text",
 		},
@@ -1475,6 +1546,7 @@ test("message2event: constructed forwarded message", async t => {
 				size: 2965649,
 				w: 300,
 			},
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.image",
 			url: "mxc://cadence.moe/qDAotmebTfEIfsAIVCEZptLh",
@@ -1492,6 +1564,7 @@ test("message2event: constructed forwarded message", async t => {
 				+ "\n» | 98 km",
 			format: "org.matrix.custom.html",
 			formatted_body: "<blockquote><blockquote><p><strong>This man</strong></p><p><strong>This man is 100 km away from your house</strong></p><p><strong>Distance away</strong><br>99 km</p><p><strong>Distance away</strong><br>98 km</p></blockquote></blockquote>",
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.notice"
 		}
@@ -1520,12 +1593,14 @@ test("message2event: constructed forwarded text", async t => {
 			format: "org.matrix.custom.html",
 			formatted_body: `↷ <em>Forwarded from amanda-spam <a href="https://matrix.to/#/!CzvdIdUQXgUjDVKxeU:cadence.moe?via=cadence.moe&amp;via=matrix.org">[jump to room]</a></em>`
 				+ `<br><blockquote>What's cooking, good looking?</blockquote>`,
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.text",
 		},
 		{
 			$type: "m.room.message",
 			body: "What's cooking everybody ‼️",
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.text",
 		}
@@ -1543,6 +1618,7 @@ test("message2event: don't scan forwarded messages for mentions", async t => {
 			format: "org.matrix.custom.html",
 			formatted_body: `↷ <em>Forwarded message</em>`
 				+ `<br><blockquote>If some folks have spare bandwidth then helping out ArchiveTeam with archiving soon to be deleted research and government data might be worthwhile <a href="https://social.luca.run/@luca/113950834185678114">https://social.luca.run/@luca/113950834185678114</a></blockquote>`,
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.text"
 		}
@@ -1563,6 +1639,7 @@ test("message2event: invite no details embed if no event", async t => {
 			body: "https://discord.gg/placeholder?event=1381190945646710824",
 			format: "org.matrix.custom.html",
 			formatted_body: "<a href=\"https://discord.gg/placeholder?event=1381190945646710824\">https://discord.gg/placeholder?event=1381190945646710824</a>",
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.text",
 		}
@@ -1583,6 +1660,7 @@ test("message2event: irl invite event renders embed", async t => {
 			body: "https://discord.gg/placeholder?event=1381190945646710824",
 			format: "org.matrix.custom.html",
 			formatted_body: "<a href=\"https://discord.gg/placeholder?event=1381190945646710824\">https://discord.gg/placeholder?event=1381190945646710824</a>",
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.text",
 		},
@@ -1597,6 +1675,7 @@ test("message2event: irl invite event renders embed", async t => {
 			formatted_body: `<blockquote><p>Scheduled Event - <a href=\"https://bridge.example.org/time/1749376800/F\">Sunday, 8 June, 10:00 am – 12:00 pm (UTC)</a></p>`
 				+ `<strong>forest exploration</strong>`
 				+ `<p>📍 the dark forest</p></blockquote>`,
+			"m.url_previews": [],
 			"m.mentions": {}
 		}
 	])
@@ -1616,6 +1695,7 @@ test("message2event: vc invite event renders embed", async t => {
 			body: "https://discord.gg/placeholder?event=1381174024801095751",
 			format: "org.matrix.custom.html",
 			formatted_body: "<a href=\"https://discord.gg/placeholder?event=1381174024801095751\">https://discord.gg/placeholder?event=1381174024801095751</a>",
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.text",
 		},
@@ -1631,6 +1711,7 @@ test("message2event: vc invite event renders embed", async t => {
 			formatted_body: `<blockquote><p>Scheduled Event - <a href=\"https://bridge.example.org/time/1749438000/F\">Monday, 9 June 2025 at 3:00 am (UTC)</a></p>`
 				+ `<strong>Cooking (Netrunners)</strong><br>Short circuited brain interfaces actually just means your brain is medium rare, yum.`
 				+ `<p>🔊 Cooking</p></blockquote>`,
+			"m.url_previews": [],
 			"m.mentions": {}
 		}
 	])
@@ -1658,6 +1739,7 @@ test("message2event: vc invite event renders embed with room link", async t => {
 			body: "https://discord.gg/placeholder?event=1381174024801095751",
 			format: "org.matrix.custom.html",
 			formatted_body: "<a href=\"https://discord.gg/placeholder?event=1381174024801095751\">https://discord.gg/placeholder?event=1381174024801095751</a>",
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.text",
 		},
@@ -1673,6 +1755,7 @@ test("message2event: vc invite event renders embed with room link", async t => {
 			formatted_body: `<blockquote><p>Scheduled Event - <a href=\"https://bridge.example.org/time/1749438000/F\">Monday, 9 June 2025 at 3:00 am (UTC)</a></p>`
 				+ `<strong>Cooking (Netrunners)</strong><br>Short circuited brain interfaces actually just means your brain is medium rare, yum.`
 				+ `<p>🔊 Hey. - <a href="https://matrix.to/#/!FuDZhlOAtqswlyxzeR:cadence.moe?via=cadence.moe">Hey.</a></p></blockquote>`,
+			"m.url_previews": [],
 			"m.mentions": {}
 		}
 	])
@@ -1694,6 +1777,7 @@ test("message2event: expired/invalid invites are sent as-is", async t => {
 			body: "https://discord.gg/placeholder?event=1381190945646710824",
 			format: "org.matrix.custom.html",
 			formatted_body: "<a href=\"https://discord.gg/placeholder?event=1381190945646710824\">https://discord.gg/placeholder?event=1381190945646710824</a>",
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.text",
 		}
@@ -1737,6 +1821,7 @@ test("message2event: channel links are converted even inside lists (parser post-
 			+ "\nThis list will probably change in the future",
 			format: "org.matrix.custom.html",
 			formatted_body: "<ol start=\"1\"><li>Don't be a dick</li><li>Follow rule number 1</li><li>Follow Discord TOS</li><li>Do <strong>not</strong> post NSFW content, shock content, suggestive content</li><li>Please keep <a href=\"https://matrix.to/#/!qzDBLKlildpzrrOnFZ:cadence.moe?via=cadence.moe&via=federated.nexus\">#wonderland</a> professional and helpful, no random off-topic joking</li></ol>This list will probably change in the future",
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.text"
 		}
@@ -1753,6 +1838,7 @@ test("message2event: emoji added special message", async t => {
 			body: "added a new emoji, :cx_marvelous: :cx_marvelous:",
 			format: "org.matrix.custom.html",
 			formatted_body: `added a new emoji, <img data-mx-emoticon height="32" src="mxc://cadence.moe/TPZdosVUjTIopsLijkygIbti" title=":cx_marvelous:" alt=":cx_marvelous:"> :cx_marvelous:`,
+			"m.url_previews": [],
 			"m.mentions": {}
 		}
 	])
@@ -1801,6 +1887,7 @@ test("message2event: cross-room reply", async t => {
 						"w": 772,
 						"xyz.amorgan.blurhash": "L255Oa~qRPD$-pxuoJoLIUM{xuxu"
 					},
+					"m.url_previews": [],
 					"m.mentions": {},
 					"msgtype": "m.image",
 					"url": "mxc://matrix.org/QbSujQjRLekzPknKlPsXbGDS"
@@ -1815,6 +1902,7 @@ test("message2event: cross-room reply", async t => {
 			body: "> Cadence, Maid of Creation, Eye of Clarity, Empress of Hope ☆: [Media]\n\ncross-room reply",
 			format: "org.matrix.custom.html",
 			formatted_body: `<blockquote><a href="https://matrix.to/#/!mHmhQQPwXNananaOLD:cadence.moe/$pgzCQjq_y5sy8RvWOUuoF3obNHjs8iNvt9c-odrOCPY">In reply to</a> <a href="https://matrix.to/#/@cadence:cadence.moe">Cadence, Maid of Creation, Eye of Clarity, Empress of Hope ☆</a><br>[Media]</blockquote>cross-room reply`,
+			"m.url_previews": [],
 			"m.mentions": {
 				user_ids: [
 					"@cadence:cadence.moe"
@@ -1894,6 +1982,7 @@ test("message2event: forwarded message with unreferenced mention", async t => {
 		body: "[↷ Forwarded message]\n» @unknown-user:\n» 🎞️ Uploaded file: https://bridge.example.org/download/discordcdn/893634327722721290/1463174815119704114/2022-10-18_16-49-46.mp4 (51 MB)",
 		format: "org.matrix.custom.html",
 		formatted_body: "↷ <em>Forwarded message</em><br><blockquote>@unknown-user:<br>🎞️ Uploaded file: <a href=\"https://bridge.example.org/download/discordcdn/893634327722721290/1463174815119704114/2022-10-18_16-49-46.mp4\">2022-10-18_16-49-46.mp4</a> (51 MB)</blockquote>",
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -1962,6 +2051,7 @@ test("message2event: smalltext from regular user is converted", async t => {
 	t.deepEqual(events, [{
 		$type: "m.room.message",
 		msgtype: "m.text",
+		"m.url_previews": [],
 		"m.mentions": {},
 		body: "...hmm"
 	}])
@@ -1977,6 +2067,7 @@ test("message2event: smalltext from bot is intact", async t => {
 	t.deepEqual(events, [{
 		$type: "m.room.message",
 		msgtype: "m.text",
+		"m.url_previews": [],
 		"m.mentions": {},
 		body: "-# hmm",
 		format: "org.matrix.custom.html",
@@ -1994,6 +2085,7 @@ test("message2event: smalltext and parentheses from regular user is converted", 
 	t.deepEqual(events, [{
 		$type: "m.room.message",
 		msgtype: "m.text",
+		"m.url_previews": [],
 		"m.mentions": {},
 		body: "(...hmm...)"
 	}])
@@ -2009,6 +2101,7 @@ test("message2event: smalltext from proxy bot is converted", async t => {
 	t.deepEqual(events, [{
 		$type: "m.room.message",
 		msgtype: "m.text",
+		"m.url_previews": [],
 		"m.mentions": {},
 		body: "...hmm"
 	}])
@@ -2027,6 +2120,7 @@ test("message2event: smalltext from other webhook is intact", async t => {
 	t.deepEqual(events, [{
 		$type: "m.room.message",
 		msgtype: "m.text",
+		"m.url_previews": [],
 		"m.mentions": {},
 		body: "-# hmm",
 		format: "org.matrix.custom.html",

@@ -159,6 +159,7 @@ async function attachmentToEvent(mentions, attachment, alwaysLink, di) {
 		return {
 			$type: "m.room.message",
 			"m.mentions": mentions,
+			"m.url_previews": [],
 			msgtype: "m.text",
 			body: `${emoji} Uploaded SPOILER file: ${externalURL} (${pb(attachment.size)})`,
 			format: "org.matrix.custom.html",
@@ -180,6 +181,7 @@ async function attachmentToEvent(mentions, attachment, alwaysLink, di) {
 			return {
 				$type: "m.room.message",
 				"m.mentions": mentions,
+				"m.url_previews": [],
 				msgtype: "m.image",
 				url: await file.uploadDiscordFileToMxc(webpUrl),
 				external_url: externalURL,
@@ -209,6 +211,7 @@ async function attachmentToEvent(mentions, attachment, alwaysLink, di) {
 		return {
 			$type: "m.room.message",
 			"m.mentions": mentions,
+			"m.url_previews": [],
 			msgtype: "m.image",
 			url: await file.uploadDiscordFileToMxc(attachment.url),
 			external_url: externalURL,
@@ -226,6 +229,7 @@ async function attachmentToEvent(mentions, attachment, alwaysLink, di) {
 		return {
 			$type: "m.room.message",
 			"m.mentions": mentions,
+			"m.url_previews": [],
 			msgtype: "m.video",
 			url: await file.uploadDiscordFileToMxc(attachment.url),
 			external_url: externalURL,
@@ -243,6 +247,7 @@ async function attachmentToEvent(mentions, attachment, alwaysLink, di) {
 		return {
 			$type: "m.room.message",
 			"m.mentions": mentions,
+			"m.url_previews": [],
 			msgtype: "m.audio",
 			url: await file.uploadDiscordFileToMxc(attachment.url),
 			external_url: externalURL,
@@ -259,6 +264,7 @@ async function attachmentToEvent(mentions, attachment, alwaysLink, di) {
 	return {
 		$type: "m.room.message",
 		"m.mentions": mentions,
+		"m.url_previews": [],
 		msgtype: "m.file",
 		url: await file.uploadDiscordFileToMxc(attachment.url),
 		external_url: externalURL,
@@ -437,6 +443,7 @@ async function messageToEvent(message, guild, options = {}, di) {
 			body: `set this room to receive announcements from ${message.content}`,
 			format: "org.matrix.custom.html",
 			formatted_body: tag`set this room to receive announcements from <strong>${message.content}</strong>`,
+			"m.url_previews": [],
 			"m.mentions": {}
 		}]
 	}
@@ -1140,6 +1147,7 @@ async function messageToEvent(message, guild, options = {}, di) {
 				return {
 					$type: "m.sticker",
 					"m.mentions": mentions,
+					"m.url_previews": [],
 					body: stickerItem.name,
 					info,
 					url: mxc_url
@@ -1151,6 +1159,7 @@ async function messageToEvent(message, guild, options = {}, di) {
 				return {
 					$type: "m.sticker",
 					"m.mentions": mentions,
+					"m.url_previews": [],
 					body,
 					info: {
 						mimetype: format.mime
@@ -1274,7 +1283,8 @@ async function messageToEvent(message, guild, options = {}, di) {
 					body,
 					format: "org.matrix.custom.html",
 					formatted_body,
-					"m.mentions": mentions
+					"m.mentions": mentions,
+					"m.url_previews": []
 				}], events, true, false)
 			}
 			// Add to existing message if legacy components https://docs.discord.com/developers/components/reference#legacy-message-component-behavior

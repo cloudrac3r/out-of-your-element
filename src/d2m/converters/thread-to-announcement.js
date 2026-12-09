@@ -36,6 +36,7 @@ async function threadToAnnouncement(parentRoomID, threadRoomID, creatorMxid, thr
 	return {
 		msgtype,
 		body,
+		"m.url_previews": [],
 		"m.mentions": {},
 		...context
 	}

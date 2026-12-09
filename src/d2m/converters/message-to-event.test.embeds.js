@@ -11,6 +11,7 @@ test("message2event embeds: interaction loading", async t => {
 		body: "❭ Brad used `/stats` — interaction loading...",
 		format: "org.matrix.custom.html",
 		formatted_body: "<blockquote><sub>❭ <a href=\"https://matrix.to/#/@_ooye_papiophidian:cadence.moe\">Brad</a> used <code>/stats</code> — interaction loading...</sub></blockquote>",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.notice",
 	}])
@@ -20,6 +21,7 @@ test("message2event embeds: nothing but a field", async t => {
 	const events = await messageToEvent(data.message_with_embeds.nothing_but_a_field, data.guild.general, {})
 	t.deepEqual(events, [{
 		$type: "m.room.message",
+		"m.url_previews": [],
 		"m.mentions": {},
 		msgtype: "m.notice",
 		body: "❭ PapiOphidian used `/stats`"
@@ -40,6 +42,7 @@ test("message2event embeds: reply with just an embed", async t => {
 	t.deepEqual(events, [{
 		$type: "m.room.message",
 		msgtype: "m.notice",
+		"m.url_previews": [],
 		"m.mentions": {},
 		body: "> In reply to an unbridged message:"
       	+ "\n> PokemonGod: https://twitter.com/dynastic/status/1707484191963648161"
@@ -72,6 +75,7 @@ test("message2event embeds: image embed and attachment", async t => {
 		body: "https://tootsuite.net/Warp-Gate2.gif\ntanget: @ monster spawner",
 		format: "org.matrix.custom.html",
 		formatted_body: '<a href="https://tootsuite.net/Warp-Gate2.gif">https://tootsuite.net/Warp-Gate2.gif</a><br>tanget: @ monster spawner',
+		"m.url_previews": [],
 		"m.mentions": {}
 	}, {
 		$type: "m.room.message",
@@ -86,6 +90,7 @@ test("message2event embeds: image embed and attachment", async t => {
 			size: 51981,
 			mimetype: "image/jpeg"
 		},
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -113,6 +118,7 @@ test("message2event embeds: blockquote in embed", async t => {
 		body: ":emoji: **4 |** #wonderland",
 		format: "org.matrix.custom.html",
 		formatted_body: `<img data-mx-emoticon height=\"32\" src=\"mxc://cadence.moe/mwZaCtRGAQQyOItagDeCocEO\" title=\":emoji:\" alt=\":emoji:\"> <strong>4 |</strong> <a href=\"https://matrix.to/#/!qzDBLKlildpzrrOnFZ:cadence.moe?via=cadence.moe&via=example.invalid\">#wonderland</a>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}, {
 		$type: "m.room.message",
@@ -120,6 +126,7 @@ test("message2event embeds: blockquote in embed", async t => {
 		body: "| ## ⏺️ minimus https://matrix.to/#/!qzDBLKlildpzrrOnFZ:cadence.moe/$dVCLyj6kxb3DaAWDtjcv2kdSny8JMMHdDhCMz8mDxVo?via=cadence.moe&via=example.invalid\n| \n| reply draft\n| > The following is a message composed via consensus of the Stinker Council.\n| > \n| > For those who are not currently aware of our existence, we represent the organization known as Wonderland. Our previous mission centered around the assortment and study of puzzling objects, entities and other assorted phenomena. This mission was the focus of our organization for more than 28 years.\n| > \n| > Due to circumstances outside of our control, this directive has now changed. Our new mission will be the extermination of the stinker race.\n| > \n| > There will be no further communication.\n| \n| [Go to Message](https://matrix.to/#/!qzDBLKlildpzrrOnFZ:cadence.moe/$dVCLyj6kxb3DaAWDtjcv2kdSny8JMMHdDhCMz8mDxVo?via=cadence.moe&via=example.invalid)",
 		format: "org.matrix.custom.html",
 		formatted_body: "<blockquote><p><strong><a href=\"https://matrix.to/#/!qzDBLKlildpzrrOnFZ:cadence.moe/$dVCLyj6kxb3DaAWDtjcv2kdSny8JMMHdDhCMz8mDxVo?via=cadence.moe&amp;via=example.invalid\">⏺️ minimus</a></strong></p><p>reply draft<br><blockquote>The following is a message composed via consensus of the Stinker Council.<br><br>For those who are not currently aware of our existence, we represent the organization known as Wonderland. Our previous mission centered around the assortment and study of puzzling objects, entities and other assorted phenomena. This mission was the focus of our organization for more than 28 years.<br><br>Due to circumstances outside of our control, this directive has now changed. Our new mission will be the extermination of the stinker race.<br><br>There will be no further communication.</blockquote></p><p><a href=\"https://matrix.to/#/!qzDBLKlildpzrrOnFZ:cadence.moe/$dVCLyj6kxb3DaAWDtjcv2kdSny8JMMHdDhCMz8mDxVo?via=cadence.moe&amp;via=example.invalid\">Go to Message</a></p></blockquote>",
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 	t.equal(called, 1, "should call getJoinedMembers once")
@@ -144,6 +151,7 @@ test("message2event embeds: extreme html is all escaped", async t => {
 			+ `<p><strong>&lt;strong&gt;[&lt;span data-mx-color='#123456'&gt;Hey&lt;script&gt;](<a href=\"https://a.co/&amp;amp\">https://a.co/&amp;amp</a>;)</strong>`
 			+ `<br>&lt;strong&gt;<a href="https://a.co/&amp;amp;">&lt;span data-mx-color='#123456'&gt;Hey&lt;script&gt;</a></p>`
 			+ `— &lt;strong&gt;[&lt;span data-mx-color=&#39;#123456&#39;&gt;Hey&lt;script&gt;](https://a.co/&amp;amp;)</blockquote>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -158,6 +166,7 @@ test("message2event embeds: title without url", async t => {
 		format: "org.matrix.custom.html",
 		formatted_body: '<blockquote><sub>❭ <a href=\"https://matrix.to/#/@_ooye_papiophidian:cadence.moe\">PapiOphidian</a> used <code>/stats</code></sub></blockquote>'
 			+ `<blockquote><p><strong>Hi, I'm Amanda!</strong></p><p>I condone pirating music!</p></blockquote>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -172,6 +181,7 @@ test("message2event embeds: url without title", async t => {
 		format: "org.matrix.custom.html",
 		formatted_body: '<blockquote><sub>❭ <a href=\"https://matrix.to/#/@_ooye_papiophidian:cadence.moe\">PapiOphidian</a> used <code>/stats</code></sub></blockquote>'
 			+ `<blockquote><p>I condone pirating music!</p></blockquote>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -186,6 +196,7 @@ test("message2event embeds: author without url", async t => {
 		format: "org.matrix.custom.html",
 		formatted_body: '<blockquote><sub>❭ <a href=\"https://matrix.to/#/@_ooye_papiophidian:cadence.moe\">PapiOphidian</a> used <code>/stats</code></sub></blockquote>'
 			+ `<blockquote><p><strong>Amanda</strong></p><p>I condone pirating music!</p></blockquote>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -200,6 +211,7 @@ test("message2event embeds: author url without name", async t => {
 		format: "org.matrix.custom.html",
 		formatted_body: '<blockquote><sub>❭ <a href=\"https://matrix.to/#/@_ooye_papiophidian:cadence.moe\">PapiOphidian</a> used <code>/stats</code></sub></blockquote>'
 			+ `<blockquote><p>I condone pirating music!</p></blockquote>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -212,6 +224,7 @@ test("message2event embeds: provider and footer", async t => {
 		body: "https://cohost.org/jkap/post/4794219-empty",
 		format: "org.matrix.custom.html",
 		formatted_body: `<a href="https://cohost.org/jkap/post/4794219-empty">https://cohost.org/jkap/post/4794219-empty</a>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}, {
 		$type: "m.room.message",
@@ -228,6 +241,7 @@ test("message2event embeds: provider and footer", async t => {
 			+ `<br><br><ul><li>Both players draw eight cards`
 			+ `</li><li>Both players may choose up to eight cards to discard, then draw that number of cards to put back in their hand`
 			+ `</li><li>Both players present their best five-or-less-card pok...</li></ul></p><sub>hthrflwrs on cohost — 29/2/2024, 2:17 PM</sub></blockquote>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -240,6 +254,7 @@ test("message2event embeds: 4 images", async t => {
 		body: "[↷ Forwarded message]\n» https://fixupx.com/i/status/2032003668787020046",
 		format: "org.matrix.custom.html",
 		formatted_body: "↷ <em>Forwarded message</em><br><blockquote><a href=\"https://fixupx.com/i/status/2032003668787020046\">https://fixupx.com/i/status/2032003668787020046</a></blockquote>",
+		"m.url_previews": [],
 		"m.mentions": {}
 	}, {
 		$type: "m.room.message",
@@ -266,6 +281,7 @@ test("message2event embeds: 4 images", async t => {
 			+ "<p>📸 https://pbs.twimg.com/media/HDMUgxybQAE4FtJ.jpg?name=orig</p>"
 			+ "<p>📸 https://pbs.twimg.com/media/HDMUrPobgAAeb90.jpg?name=orig</p>"
 			+ "<p>📸 https://pbs.twimg.com/media/HDMUuy5bgAAInj5.jpg?name=orig</p></blockquote>",
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -278,6 +294,7 @@ test("message2event embeds: vx image", async t => {
 		body: "https://vxtwitter.com/TomorrowCorp/status/1760330671074287875 we got a release date!!!",
 		format: "org.matrix.custom.html",
 		formatted_body: '<a href="https://vxtwitter.com/TomorrowCorp/status/1760330671074287875">https://vxtwitter.com/TomorrowCorp/status/1760330671074287875</a> we got a release date!!!',
+		"m.url_previews": [],
 		"m.mentions": {}
 	}, {
 		$type: "m.room.message",
@@ -302,6 +319,7 @@ test("message2event embeds: vx image", async t => {
 			+ `<br><br>💖 123 🔁 36`
 			+ `</p><p>📸 https://pbs.twimg.com/media/GG3zUMGbIAAxs3h.jpg</p>`
 			+ `<sub><a href="https://github.com/dylanpdx/BetterTwitFix">vxTwitter / fixvx</a></sub></blockquote>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -314,6 +332,7 @@ test("message2event embeds: vx video", async t => {
 		body: "https://vxtwitter.com/McDonalds/status/1759971752254341417",
 		format: "org.matrix.custom.html",
 		formatted_body: '<a href="https://vxtwitter.com/McDonalds/status/1759971752254341417">https://vxtwitter.com/McDonalds/status/1759971752254341417</a>',
+		"m.url_previews": [],
 		"m.mentions": {}
 	}, {
 		$type: "m.room.message",
@@ -328,6 +347,7 @@ test("message2event embeds: vx video", async t => {
 			+ `</p><p><strong><a href="https://vxtwitter.com/McDonalds/status/1759971752254341417">McDonald's (@McDonalds)</a></strong>`
 			+ `</p><p>🎞️ https://video.twimg.com/ext_tw_video/1759967449548541952/pu/vid/avc1/1280x720/XN1LFIJqAFBdtaoh.mp4?tag=12</p>`
 			+ `<sub><a href="https://github.com/dylanpdx/BetterTwitFix">vxTwitter / fixvx</a></sub></blockquote>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -340,6 +360,7 @@ test("message2event embeds: youtube video", async t => {
 		body: "https://youtu.be/kDMHHw8JqLE?si=NaqNjVTtXugHeG_E\n\n\nJutomi I'm gonna make these sounds in your walls tonight",
 		format: "org.matrix.custom.html",
 		formatted_body: `<a href="https://youtu.be/kDMHHw8JqLE?si=NaqNjVTtXugHeG_E">https://youtu.be/kDMHHw8JqLE?si=NaqNjVTtXugHeG_E</a><br><br><br>Jutomi I'm gonna make these sounds in your walls tonight`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}, {
 		$type: "m.room.message",
@@ -358,6 +379,7 @@ test("message2event embeds: youtube video", async t => {
 			+ `</p><p>twitter<br><a href="https://twitter.com/matsuevogelpark">https://twitter.com/matsuevogelpark</a><br><br>The shoebill (Balaeniceps rex) also known as whalehead, whale-headed stork, or shoe-billed stork, is a very large stork-like bird. It derives its name from its enormous shoe-shaped bill<br>some people also called them the living dinosaur~~<br><br>#shoebill #livingdinosaur #happyofunny #weirdcreature #weirdsoun...`
 			+ `</p><p>🎞️ https://www.youtube.com/embed/kDMHHw8JqLE`
 			+ `</p></blockquote>`,
+		"m.url_previews": [{"matrix:matched_url": "https://www.youtube.com/watch?v=kDMHHw8JqLE"}],
 		"m.mentions": {}
 	}])
 })
@@ -373,6 +395,7 @@ test("message2event embeds: embed not bridged if its link was spoilered", async 
 		body: "[spoiler]",
 		format: "org.matrix.custom.html",
 		formatted_body: `<span data-mx-spoiler=""><a href="https://youtu.be/kDMHHw8JqLE?si=NaqNjVTtXugHeG_E">https://youtu.be/kDMHHw8JqLE?si=NaqNjVTtXugHeG_E</a><br><br><br>Jutomi I'm gonna make these sounds in your walls tonight</span>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })
@@ -385,6 +408,7 @@ test("message2event embeds: tenor gif should show a video link without a provide
 		body: "@Realdditors: get real https://tenor.com/view/get-real-gif-26176788",
 		format: "org.matrix.custom.html",
 		formatted_body: "<font color=\"#ff4500\">@Realdditors</font> get real <a href=\"https://tenor.com/view/get-real-gif-26176788\">https://tenor.com/view/get-real-gif-26176788</a>",
+		"m.url_previews": [],
 		"m.mentions": {}
 	}, {
 		$type: "m.room.message",
@@ -429,6 +453,7 @@ test("message2event embeds: if discord creates an embed preview for a discord ch
 		body: "(test https://matrix.to/#/!TqlyQmifxGUggEmdBN:cadence.moe/$NB6nPgO2tfXyIwwDSF0Ga0BUrsgX1S-0Xl-jAvI8ucU?via=cadence.moe&via=matrix.org)",
 		format: "org.matrix.custom.html",
 		formatted_body: `(test <a href="https://matrix.to/#/!TqlyQmifxGUggEmdBN:cadence.moe/$NB6nPgO2tfXyIwwDSF0Ga0BUrsgX1S-0Xl-jAvI8ucU?via=cadence.moe&amp;via=matrix.org">https://matrix.to/#/!TqlyQmifxGUggEmdBN:cadence.moe/$NB6nPgO2tfXyIwwDSF0Ga0BUrsgX1S-0Xl-jAvI8ucU?via=cadence.moe&amp;via=matrix.org</a>)`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 })

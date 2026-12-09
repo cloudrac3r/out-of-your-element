@@ -138,6 +138,7 @@ test("web info: returns data for a discord message", async t => {
 		type: "m.room.message",
 		sender: "@_ooye_accavish:cadence.moe",
 		content: {
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.text",
 			body: "brony music mentioned on wikipedia's did you know and also unrelated cat pic"
@@ -154,6 +155,7 @@ test("web info: returns data for a discord message", async t => {
 		type: "m.room.message",
 		sender: "@_ooye_accavish:cadence.moe",
 		content: {
+			"m.url_previews": [],
 			"m.mentions": {},
 			msgtype: "m.image",
 			url: "mxc://cadence.moe/ABOMymxHcpVeecHvmSIYmYXx",

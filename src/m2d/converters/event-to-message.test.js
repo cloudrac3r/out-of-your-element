@@ -560,6 +560,7 @@ test("event2message: links don't have angle brackets added by accident", async t
 		await eventToMessage({
 			"content": {
 				"body": "Wanted to automate WG→AWG config enrichment and ended up basically coding a batch INI processor.\nhttps://github.com/Erquint/wgcbp",
+				"m.url_previews": [],
 				"m.mentions": {},
 				"msgtype": "m.text"
 			},
@@ -1712,6 +1713,7 @@ test("event2message: rich reply to a sim user, explicitly disabling mentions in 
 						"event_id": "$Fxy8SMoJuTduwReVkHZ1uHif9EuvNx36Hg79cltiA04"
 					}
 				},
+				"m.url_previews": [],
 				"m.mentions": {}
 			},
 			"origin_server_ts": 1693029683016,
@@ -1911,6 +1913,7 @@ test("event2message: rich reply to an already-edited message will quote the new 
 					room_id: "!fGgIymcYWOqjbSRUdV:cadence.moe",
 					sender: "@_ooye_kyuugryphon:cadence.moe",
 					content: {
+						"m.url_previews": [],
 						"m.mentions": {},
 						msgtype: "m.text",
 						body: "this is the old content. don't use this!"
@@ -1922,10 +1925,12 @@ test("event2message: rich reply to an already-edited message will quote the new 
 								room_id: "!fGgIymcYWOqjbSRUdV:cadence.moe",
 								sender: "@_ooye_kyuugryphon:cadence.moe",
 								content: {
+									"m.url_previews": [],
 									"m.mentions": {},
 									msgtype: "m.text",
 									body: "* this is the new content. heya!",
 									"m.new_content": {
+										"m.url_previews": [],
 										"m.mentions": {},
 										msgtype: "m.text",
 										body: "this is the new content. heya!"
@@ -2139,6 +2144,7 @@ test("event2message: should avoid using blockquote contents as reply preview in 
 					"type": "m.room.message",
 					"sender": "@_ooye_kyuugryphon:cadence.moe",
 					"content": {
+						"m.url_previews": [],
 						"m.mentions": {},
 						"msgtype": "m.text",
 						"body": "> well, you said this, so...\n\nthat can't be true! there's no way :o",
@@ -2190,6 +2196,7 @@ test("event2message: should suppress embeds for links in reply preview", async t
 					"type": "m.room.message",
 					"sender": "@cadence:cadence.moe",
 					"content": {
+						"m.url_previews": [],
 						"m.mentions": {},
 						"msgtype": "m.text",
 						"body": "https://www.youtube.com/watch?v=uX32idb1jMw"
@@ -2239,6 +2246,7 @@ test("event2message: truncated links in reply preview should be unlinked to prev
 					"type": "m.room.message",
 					"sender": "@_ooye_.wing.:cadence.moe",
 					"content": {
+						"m.url_previews": [],
 						"m.mentions": {},
 						"msgtype": "m.text",
 						"body": "<https://huggingface.co/blog/security-incident-july-2026>",
@@ -2380,6 +2388,7 @@ test("event2message: should include a reply preview when replying to a descripti
 					room_id: "!edUxjVdzgUvXDUIQCK:cadence.moe",
 					sender: "@_ooye_amanda:cadence.moe",
 					content: {
+						"m.url_previews": [],
 						"m.mentions": {},
 						msgtype: "m.notice",
 						body: "> Now Playing: [**LOADING**](https://amanda.moe)\n" +
@@ -2395,12 +2404,14 @@ test("event2message: should include a reply preview when replying to a descripti
 								room_id: "!edUxjVdzgUvXDUIQCK:cadence.moe",
 								sender: "@_ooye_amanda:cadence.moe",
 								content: {
+									"m.url_previews": [],
 									"m.mentions": {},
 									msgtype: "m.notice",
 									body: "* > It looks like this queue has ended.",
 									format: "org.matrix.custom.html",
 									formatted_body: "* <blockquote>It looks like this queue has ended.</blockquote>",
 									"m.new_content": {
+										"m.url_previews": [],
 										"m.mentions": {},
 										msgtype: "m.notice",
 										body: "> It looks like this queue has ended.",
@@ -3182,6 +3193,7 @@ test("event2message: rich reply to an image", async t => {
 					type: "m.room.message",
 					sender: "@_ooye_kyuugryphon:cadence.moe",
 					content: {
+						"m.url_previews": [],
 						"m.mentions": {},
 						msgtype: "m.image",
 						url: "mxc://cadence.moe/ABfYgGdcIECnraZLGpRnoArG",
@@ -3244,6 +3256,7 @@ test("event2message: rich reply to a spoiler should ensure the spoiler is hidden
 					type: "m.room.message",
 					sender: "@_ooye_kyuugryphon:cadence.moe",
 					content: {
+						"m.url_previews": [],
 						"m.mentions": {},
 						msgtype: "m.text",
 						body: "||zoe kills a 5 letter noun at the end. don't tell anybody|| cw crossword spoilers you'll never believe",
@@ -5823,6 +5836,7 @@ test("event2message: evil encrypted image attachment works", async t => {
 					w: 577,
 					"xyz.amorgan.blurhash": "TqN1Ais=t1~qRjWFxURiWCM{ofof"
 				},
+				"m.url_previews": [],
 				"m.mentions": {},
 				msgtype: "m.image",
 				url: null
@@ -6660,6 +6674,7 @@ test("event2message: @room is not allowed with mismatched m.mentions", async t =
 			type: "m.room.message",
 			sender: "@cadence:cadence.moe",
 			content: {
+				"m.url_previews": [],
 				"m.mentions": {},
 				msgtype: "m.text",
 				body: "@room dinner's ready",
@@ -7207,6 +7222,7 @@ test("event2message: sable forwarded event link works correctly", async t => {
 				body: "Forwarded from @lavender.pet:queer.sh - view original message: https://matrix.to/#/!yN2dBCrBZv_givzIl2FTN4WK0wJhqz39avSsdr4r21o/%242ojSRlwx5_9pLApPerrP20Hsmk0mC8-dRiJqTSJfJhE?via=matrix.org&via=idtech.space&via=queer.sh\n@redacted_user2 would u be interested in doing a praying mantis inspirited design mixed with this for the alien grunt for #rad-synth",
 				format: "org.matrix.custom.html",
 				formatted_body: "<strong>Forwarded from <a href=\"https://matrix.to/#/%40lavender.pet%3Aqueer.sh\">@lavender.pet:queer.sh</a> - <a href=\"https://matrix.to/#/!yN2dBCrBZv_givzIl2FTN4WK0wJhqz39avSsdr4r21o/%242ojSRlwx5_9pLApPerrP20Hsmk0mC8-dRiJqTSJfJhE?via=matrix.org&amp;via=idtech.space&amp;via=queer.sh\">view original message</a></strong><br><blockquote><a href=\"matrix:u/_ooye_valhahazred:idtech.space\">@redacted_user2</a> would u be interested in doing a praying mantis inspirited design mixed with this for the alien grunt for <a href=\"matrix:r/librehl:matrix.org\">#rad-synth</a></blockquote>",
+				"m.url_previews": [],
 				"m.mentions": {},
 				"moe.sable.message.forward": {
 					is_forwarded: true,

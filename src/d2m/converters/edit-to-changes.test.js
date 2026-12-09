@@ -20,11 +20,13 @@ test("edit2changes: edit by webhook", async t => {
 			$type: "m.room.message",
 			msgtype: "m.text",
 			body: "* test 2",
+			"m.url_previews": [],
 			"m.mentions": {},
 			"m.new_content": {
 				// *** Replaced With: ***
 				msgtype: "m.text",
 				body: "test 2",
+				"m.url_previews": [],
 				"m.mentions": {}
 			},
 			"m.relates_to": {
@@ -81,6 +83,7 @@ test("edit2changes: bot response", async t => {
 			body: "* :ae_botrac4r: @cadence asked ``­``, I respond: Stop drinking paint. (No)\n\nHit :bn_re: to reroll.",
 			format: "org.matrix.custom.html",
 			formatted_body: '* <img data-mx-emoticon height="32" src="mxc://cadence.moe/skqfuItqxNmBYekzmVKyoLzs" title=":ae_botrac4r:" alt=":ae_botrac4r:"> <a href="https://matrix.to/#/@cadence:cadence.moe">@cadence</a> asked <code>­</code>, I respond: Stop drinking paint. (No)<br><br>Hit <img data-mx-emoticon height="32" src="mxc://cadence.moe/OIpqpfxTnHKokcsYqDusxkBT" title=":bn_re:" alt=":bn_re:"> to reroll.',
+			"m.url_previews": [],
 			"m.mentions": {
 				// Client-Server API spec 11.37.7: Copy Discord's behaviour by not re-notifying anyone that an *edit occurred*
 			},
@@ -90,6 +93,7 @@ test("edit2changes: bot response", async t => {
 				body: ":ae_botrac4r: @cadence asked ``­``, I respond: Stop drinking paint. (No)\n\nHit :bn_re: to reroll.",
 				format: "org.matrix.custom.html",
 				formatted_body: '<img data-mx-emoticon height="32" src="mxc://cadence.moe/skqfuItqxNmBYekzmVKyoLzs" title=":ae_botrac4r:" alt=":ae_botrac4r:"> <a href="https://matrix.to/#/@cadence:cadence.moe">@cadence</a> asked <code>­</code>, I respond: Stop drinking paint. (No)<br><br>Hit <img data-mx-emoticon height="32" src="mxc://cadence.moe/OIpqpfxTnHKokcsYqDusxkBT" title=":bn_re:" alt=":bn_re:"> to reroll.',
+				"m.url_previews": [],
 				"m.mentions": {
 					// Client-Server API spec 11.37.7: This should contain the mentions for the final version of the event
 					"user_ids": ["@cadence:cadence.moe"]
@@ -135,6 +139,7 @@ test("edit2changes: add caption back to that image (due to it having a reaction,
 		$type: "m.room.message",
 		msgtype: "m.text",
 		body: "some text",
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 	t.deepEqual(eventsToReplace, [])
@@ -158,11 +163,13 @@ test("edit2changes: stickers and attachments are not changed, only the content c
 			$type: "m.room.message",
 			msgtype: "m.text",
 			body: "* only the content can be edited",
+			"m.url_previews": [],
 			"m.mentions": {},
 			// *** Replaced With: ***
 			"m.new_content": {
 				msgtype: "m.text",
 				body: "only the content can be edited",
+				"m.url_previews": [],
 				"m.mentions": {}
 			},
 			"m.relates_to": {
@@ -189,10 +196,12 @@ test("edit2changes: edit of reply to skull webp attachment with content", async 
 			$type: "m.room.message",
 			msgtype: "m.text",
 			body: "* Edit",
+			"m.url_previews": [],
 			"m.mentions": {},
 			"m.new_content": {
 				msgtype: "m.text",
 				body: "Edit",
+				"m.url_previews": [],
 				"m.mentions": {}
 			},
 			"m.relates_to": {
@@ -218,11 +227,13 @@ test("edit2changes: edits the text event when multiple rows have part = 0 (shoul
 			$type: "m.room.message",
 			msgtype: "m.text",
 			body: "* only the content can be edited",
+			"m.url_previews": [],
 			"m.mentions": {},
 			// *** Replaced With: ***
 			"m.new_content": {
 				msgtype: "m.text",
 				body: "only the content can be edited",
+				"m.url_previews": [],
 				"m.mentions": {}
 			},
 			"m.relates_to": {
@@ -248,11 +259,13 @@ test("edit2changes: promotes the text event when multiple rows have part = 1 (sh
 			$type: "m.room.message",
 			msgtype: "m.text",
 			body: "* only the content can be edited",
+			"m.url_previews": [],
 			"m.mentions": {},
 			// *** Replaced With: ***
 			"m.new_content": {
 				msgtype: "m.text",
 				body: "only the content can be edited",
+				"m.url_previews": [],
 				"m.mentions": {}
 			},
 			"m.relates_to": {
@@ -320,6 +333,7 @@ test("edit2changes: promotes newly sent event", async t => {
 		},
 		url: "mxc://cadence.moe/zAXdQriaJuLZohDDmacwWWDR",
 		"m.mentions": {},
+		"m.url_previews": [],
 		msgtype: "m.image"
 	}])
 	t.deepEqual(promotions, [
@@ -355,6 +369,7 @@ test("edit2changes: generated embed", async t => {
 			+ `<br><br><ul><li>Both players draw eight cards`
 			+ `</li><li>Both players may choose up to eight cards to discard, then draw that number of cards to put back in their hand`
 			+ `</li><li>Both players present their best five-or-less-card pok...</li></ul></p><sub>hthrflwrs on cohost</sub></blockquote>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 	t.deepEqual(promotions, [{
@@ -384,6 +399,7 @@ test("edit2changes: generated embed on a reply", async t => {
 						+ "\n\nhttps://matrix.to/#/!BnKuBPCvyfOkhcUjEu:cadence.moe/$aLVZyiC3HlOu-prCSIaXlQl68I8leUdnPFiCwkgn6qM",
 					format: "org.matrix.custom.html",
 					formatted_body: "<mx-reply><blockquote><a href=\"https://matrix.to/#/!BnKuBPCvyfOkhcUjEu:cadence.moe/$aLVZyiC3HlOu-prCSIaXlQl68I8leUdnPFiCwkgn6qM\">In reply to</a> a Discord user<br>[Replied-to message content wasn't provided by Discord]</blockquote></mx-reply><a href=\"https://matrix.to/#/!BnKuBPCvyfOkhcUjEu:cadence.moe/$aLVZyiC3HlOu-prCSIaXlQl68I8leUdnPFiCwkgn6qM\">https://matrix.to/#/!BnKuBPCvyfOkhcUjEu:cadence.moe/$aLVZyiC3HlOu-prCSIaXlQl68I8leUdnPFiCwkgn6qM</a>",
+					"m.url_previews": [],
 					"m.mentions": {},
 					"m.relates_to": {
 						event_id: "$UTqiL3Zj3FC4qldxRLggN1fhygpKl8sZ7XGY5f9MNbF",
@@ -404,6 +420,7 @@ test("edit2changes: generated embed on a reply", async t => {
 		format: "org.matrix.custom.html",
 		formatted_body: `<blockquote><p><strong><a href="https://matrix.to/">Matrix - Decentralised and secure communication</a></strong>`
 			+ `</p><p>You're invited to talk on Matrix. If you don't already have a client this link will help you pick one, and join the conversation. If you already have one, this link will help you join the conversation</p></blockquote>`,
+		"m.url_previews": [],
 		"m.mentions": {}
 	}])
 	t.deepEqual(promotions, [{

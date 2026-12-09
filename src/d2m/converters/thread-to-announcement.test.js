@@ -50,6 +50,7 @@ test("thread2announcement: no known creator, no branched from event", async t =>
 	t.deepEqual(content, {
 		msgtype: "m.text",
 		body: "Thread started: test thread https://matrix.to/#/!thread?via=cadence.moe&via=matrix.org",
+		"m.url_previews": [],
 		"m.mentions": {}
 	})
 })
@@ -62,6 +63,7 @@ test("thread2announcement: known creator, no branched from event", async t => {
 	t.deepEqual(content, {
 		msgtype: "m.emote",
 		body: "started a thread: test thread https://matrix.to/#/!thread?via=cadence.moe&via=matrix.org",
+		"m.url_previews": [],
 		"m.mentions": {}
 	})
 })
@@ -86,6 +88,7 @@ test("thread2announcement: no known creator, branched from discord event", async
 	t.deepEqual(content, {
 		msgtype: "m.text",
 		body: "Thread started: test thread https://matrix.to/#/!thread?via=cadence.moe&via=matrix.org",
+		"m.url_previews": [],
 		"m.mentions": {},
 		"m.relates_to": {
 			"m.in_reply_to": {
@@ -115,6 +118,7 @@ test("thread2announcement: known creator, branched from discord event", async t 
 	t.deepEqual(content, {
 		msgtype: "m.emote",
 		body: "started a thread: test thread https://matrix.to/#/!thread?via=cadence.moe&via=matrix.org",
+		"m.url_previews": [],
 		"m.mentions": {},
 		"m.relates_to": {
 			"m.in_reply_to": {
@@ -147,6 +151,7 @@ test("thread2announcement: no known creator, branched from matrix event", async 
 		"m.mentions": {
 			user_ids: ["@cadence:cadence.moe"]
 		},
+		"m.url_previews": [],
 		"m.relates_to": {
 			"m.in_reply_to": {
 				event_id: "$Ij3qo7NxMA4VPexlAiIx2CB9JbsiGhJeyt-2OvkAUe4"
