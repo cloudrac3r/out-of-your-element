@@ -101,7 +101,7 @@ async function sendError(roomID, source, type, e, payload) {
 		builder.addLine(`Error trace:\n${stack}`, tag`<details><summary>Error trace</summary><pre>${stack}</pre></details>`)
 
 		// How
-		builder.addLine("", tag`<details><summary>Original payload</summary><pre>${util.inspect(payload, false, 4, false)}</pre></details>`)
+		builder.addLine("", tag`<details><summary>Original payload</summary><pre>${util.inspect(payload, false, Infinity, false)}</pre></details>`)
 	}
 
 	// Send

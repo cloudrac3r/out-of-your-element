@@ -913,7 +913,7 @@ async function messageToEvent(message, guild, options = {}, di) {
 				} catch (e) {
 					// Skip expired/invalid invites and events
 					if (e.message === "Unknown Invite") {
-						break
+						break // skips this event link
 					} else {
 						throw e
 					}
@@ -922,7 +922,12 @@ async function messageToEvent(message, guild, options = {}, di) {
 				try {
 					event = await di.snow.guildScheduledEvent.getGuildScheduledEvent(match[3], match[4])
 				} catch (e) {
-					throw e
+					// Skip missing access (idk what can make this happen)
+					if (e.message === "Missing Access") {
+						break // skips this event link
+					} else {
+						throw e
+					}
 				}
 			}
 
