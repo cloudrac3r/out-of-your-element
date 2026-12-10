@@ -934,7 +934,7 @@ async function messageToEvent(message, guild, options = {}, di) {
 					event = await di.snow.guildScheduledEvent.getGuildScheduledEvent(match[3], match[4])
 				} catch (e) {
 					// Skip missing access (idk what can make this happen)
-					if (e.message === "Missing Access") {
+					if (e.message === "Missing Access" || e.message === "Unknown Guild Scheduled Event") {
 						break // skips this event link
 					} else {
 						throw e
