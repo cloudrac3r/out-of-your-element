@@ -327,6 +327,8 @@ sync.addTemporaryListener(as, "type:m.room.pinned_events", guard("m.room.pinned_
 async event => {
 	if (event.state_key !== "") return
 	if (utils.eventSenderIsFromDiscord(event.sender)) return
+	const channelID = select("channel_room", "channel_id", {room_id: event.room_id}).pluck().get()
+	if (!channelID) return
 	const pins = event.content.pinned
 	if (!Array.isArray(pins)) return
 	let prev = event.unsigned?.prev_content?.pinned
@@ -344,7 +346,7 @@ async event => {
 		}
 	}
 
-	await updatePins.updatePins(pins, prev)
+	await updatePins.updatePins(channelID, pins, prev)
 	await api.ackEvent(event)
 }))
 
